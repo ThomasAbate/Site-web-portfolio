@@ -212,6 +212,12 @@ const PROJECTS = [
   },
   {
     id:            'tikivolcano',
+    /* 3 miniatures de la carte sur l'accueil (versions légères dans picture/web/home/) */
+    homeShots: [
+      'picture/tikivolcano/gallery-selection-preview-in-game.png',
+      'picture/tikivolcano/gallery-selection-preview-in-editor.png',
+      'picture/tikivolcano/gallery-bleuprint-selection-de-niveau.png',
+    ],
     name:          'TikiVolcano',
     category:      'personal',
     categoryLabel: 'Personal Project',
@@ -331,6 +337,12 @@ const PROJECTS = [
   },
   {
     id:            'slime-defender',
+    /* 3 miniatures de la carte sur l'accueil (versions légères dans picture/web/home/) */
+    homeShots: [
+      'picture/slime-defender/gallery-pvp-ranked.png',
+      'picture/slime-defender/gallery-wave-editor-timeline.jpg',
+      'picture/slime-defender/gallery-shop-emotes.jpg',
+    ],
     name:          'Slime Defender',
     category:      'personal',
     categoryLabel: 'Personal Project',
@@ -401,11 +413,27 @@ const PROJECTS = [
   ════════════════════════════════════════════════ */
   {
     id:            'fk-this-job',
+    /* 3 miniatures de la carte sur l'accueil (versions légères dans picture/web/home/) */
+    homeShots: [
+      'picture/fk-this-job/Gallery-Fuck_This_Job_Weapon_Positioning.png',
+      'picture/fk-this-job/Gallery-Fuck_This_Job_Arena_Dark_Open_Space.png',
+      'picture/fk-this-job/Gallery-Fuck_This_Job_Hallway_CEO.png',
+    ],
     name:          'F**K This Job',
     category:      'school',
     categoryLabel: 'School Project',
     year:          '2025-2026',
     shortDesc:     'Graduation Project',
+    /* Ligne du haut de la page projet (remplace shortDesc) ← MODIFIABLE */
+    factLine:      ['Sole Level Designer', 'Team of 24', '1 year', 'Unreal Engine 5', 'Released on Steam'],
+    /* Section Process : une image de la galerie par étape. text (optionnel) remplace desc. */
+    process: [
+      { label: 'Intention', slug: 'picture/fk-this-job/Gallery-Fuck_This_Job_LD3_Intention.png' },
+      { label: 'Blockout',  slug: 'picture/fk-this-job/Gallery-Fuck_This_Job_LD3_Blockout.png' },
+      { label: 'Final',     slug: 'picture/fk-this-job/Gallery-Fuck_This_Job_LD_Labo.jpg' },
+      { label: 'Playtest',  slug: 'picture/fk-this-job/Gallery-Fuck_This_Job_LD_Dark_Office.jpg',
+        text: "Playtests (9 players per session) showed some players getting lost. I added coloured guide lines on the floor, like those in hospitals, then tested again: players no longer got lost." },
+    ],
     intro:         "A project that places nervous gameplay and visual clarity at the heart of every design decision, with DOOM 2016 as a reference.",
     bullets: [
       {
@@ -502,7 +530,7 @@ const PROJECTS = [
 
       { slug: 'picture/fk-this-job/Gallery-Fuck_This_Job_LD_Dark_Office.jpg', title: 'Dark Office – Top View',
         intent: "Employees reduced to work tools: the space tells Megazon's story before any dialogue.",
-        desc: "Playtests showed some players getting lost; coloured guide lines on the floor, like those in hospitals, point them the way. Short on time to dress every room, I ranked the rooms by priority and cut the least essential ones.",
+        desc: "Playtests (9 players per session) showed some players getting lost. I added coloured guide lines on the floor, like those in hospitals, then tested again: players no longer got lost. Short on time to dress every room, I ranked the rooms by priority and cut the least essential ones.",
         alt: "Top-down map of the Dark Office level: dim rooms crowded with desks and paper, a red golden path, blue and green floor guide lines and white loops.",
         legend: [
           { c: '#ff2a2a', s: 'line', t: 'Golden path' },
@@ -528,10 +556,10 @@ const PROJECTS = [
         alt: "In-game view of a long red hallway lined with bookshelves and muscular statues pointing towards a door at the far end." },
 
       /* — d. Preuves 3C et Game Feel — */
-      { slug: 'picture/fk-this-job/Gallery-Fuck_This_Job_Weapon_Positioning.jpg', title: '3C – Weapon Positioning',
+      { slug: 'picture/fk-this-job/Gallery-Fuck_This_Job_Weapon_Positioning.png', title: '3C – Weapon Positioning',
         intent: "A strong weapon presence that never blocks the player's view.",
-        desc: "Placement based on a Techland (Dying Light) GDC talk and the Golden Ratio: the weapon sits in the lower right of the screen, big and readable, while the centre and the crosshair stay clear.",
-        alt: "First-person view of a corridor with the blue vacuum-gun weapon in the lower right of the screen and a clear crosshair in the centre." },
+        desc: "Placement based on a Techland (Dying Light) GDC talk and the Golden Ratio: the weapon sits in the lower right of the screen, big and readable, while the centre and the crosshair stay clear. The golden spiral drawn over the screenshot closes in on the weapon.",
+        alt: "First-person view of a corridor with the blue vacuum-gun weapon in the lower right of the screen and a clear crosshair in the centre, overlaid with a golden ratio spiral that closes in on the weapon." },
       { slug: 'picture/fk-this-job/Gallery-Fuck_This_Job_Feedback_For_Player.jpg', title: 'Game Feel – Feedback',
         intent: "One vibration per weapon state, felt without reading the HUD.",
         desc: "Force Feedback for each state of the vacuum gun (light suck, medium/heavy suck, full, empty, shoot) plus a kick camera shake.",
@@ -595,6 +623,7 @@ const PROJECTS = [
     categoryLabel: 'School Project',
     year:          '2024',
     shortDesc:     '3-Week Team Project: Game, 3C and Level Designer',
+    factLine:      ['Level, 3C & Game Designer', 'Team of 15', '3 weeks', 'Reviewed by Éric Chahi, creator of the original game'],
     intro:         "For this remake I focused on translating a 2D cinematic classic into a modern 3D experience. My goal was to preserve the original intent of Eric Chahi while modernising the gameplay flow through three core pillars:",
     bullets: [
       {
@@ -726,10 +755,15 @@ const CATEGORY_ORDER = { personal: 1, school: 2, gamejam: 3 };
 function getProjectsByCategory(cat) {
   /* 'all' ou vide = tous les projets ; sinon filtre par catégorie */
   const list = (!cat || cat === 'all') ? [...PROJECTS] : PROJECTS.filter(p => p.category === cat);
+  /* Année la plus récente d'un texte comme '2025-2026' */
+  const lastYear = y => Number(String(y).slice(-4)) || 0;
   return list.sort((a, b) => {
+    /* Les projets mis en avant (homeFeaturedOrder) passent en premier */
+    const top = (a.homeFeaturedOrder || 99) - (b.homeFeaturedOrder || 99);
+    if (top !== 0) return top;
     const catDiff = (CATEGORY_ORDER[a.category] || 9) - (CATEGORY_ORDER[b.category] || 9);
     if (catDiff !== 0) return catDiff;
-    return Number(b.year) - Number(a.year); /* Plus récent en premier dans chaque catégorie */
+    return lastYear(b.year) - lastYear(a.year); /* Plus récent en premier dans chaque catégorie */
   });
 }
 

@@ -2,310 +2,165 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0E0C17">
 
-  <!-- Titre de l'onglet ← MODIFIABLE -->
+  <!-- Titre de l'onglet et description ← MODIFIABLE -->
   <title>About | Thomas Abate</title>
-  <meta name="description" content="About Thomas Abate — Game & Level Designer with a technical background. Education, skills, and contact.">
+  <meta name="description" content="About Thomas Abate, Game &amp; Level Designer with a technical background. Education, skills, and contact.">
 
   <link rel="icon" type="image/png" href="picture/Logo%20Web.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=49">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/aurore.css?v=18">
+  <link rel="stylesheet" href="css/analysis.css?v=5">
 </head>
-<body>
-
+<body class="au in">
   <div class="page-transition" id="pageTransition"></div>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- ════════════════════════════════════════════════════════════════════════
-       NAVIGATION — Identique sur toutes les pages
-       ════════════════════════════════════════════════════════════════════════ -->
-  <nav>
-    <a class="nav-logo" href="index.html">Thomas Abate</a>
-    <ul class="nav-links" id="navList">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="works.html">Work</a></li>
-      <li><a href="about.html">About</a></li>
-    </ul>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-
-  <!-- ════════════════════════════════════════════════════════════════════════
-       EN-TÊTE DE LA PAGE ABOUT — Titre + Photo
-       Layout : flex en deux colonnes (texte gauche, photo droite)
-       Sur mobile : la photo passe au-dessus du texte (CSS : flex-direction: column-reverse)
-       ════════════════════════════════════════════════════════════════════════ -->
-  <header class="about-hero">
-    <!-- Bloc texte gauche -->
-    <div class="about-hero-text">
-      <div class="section-tag">About</div>
-      <!-- Titre principal de la page ← MODIFIABLE -->
-      <h1 class="section-heading" style="max-width:700px">
-        Game &amp; Level Designer<br><span>based in Montpellier, France</span>
-      </h1>
-    </div>
-
-    <!-- Photo de profil droite
-         Styles dans .about-hero-photo img dans style.css
-         POUR CHANGER LA PHOTO : remplacer le fichier et mettre à jour src ← MODIFIABLE -->
-    <div class="about-hero-photo">
-      <img src="picture/ThomasAbate_About.webp" alt="Thomas Abate">
-    </div>
+  <!-- Menu ordinateur -->
+  <header class="top">
+    <nav class="top-in" aria-label="Main">
+      <a class="top-name" href="index.html">thomasabate.com</a>
+      <ul class="nav-links" id="navList">
+        <li><a class="nl" href="index.html">Home</a></li>
+        <li><a class="nl" href="works.html">Works</a></li>
+        <li><a class="nl cur" href="about.html">About</a></li>
+        <li><a class="btn" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <div class="divider"></div>
-
-  <!-- ════════════════════════════════════════════════════════════════════════
-       GRILLE ABOUT — Deux colonnes : biographie + informations latérales
-       Passe à 1 colonne sur tablette (CSS @media max-width: 1100px)
-       ════════════════════════════════════════════════════════════════════════ -->
-  <div class="about-grid" style="padding-top:48px">
-
-    <!-- ── Colonne gauche : Texte biographique ─────────────────────────────
-         Chaque <p> est un paragraphe.
-         <strong> = texte en gras (couleur principale)
-         <em>     = texte en italique
-         ← MODIFIABLE : édite librement le texte -->
-    <div class="about-bio">
-      <p>
-        Hello, I'm <strong>Thomas Abate</strong>, a Game / Level Designer with a strong technical background, who discovered his vocation after reading <em>Marc Albinet's</em> <em>"Concevoir un jeu vidéo"</em>, a reading that crystallised a simple belief : <strong>"the heart of our craft lies in the experience lived by the player."</strong>
-      </p>
-      <p>
-        I specialise in <strong>rapid prototyping</strong> inside Unreal Engine 5 : test early, fail fast, and pivot even faster. Every mechanic I design starts as a blueprint meant to be discarded, reworked, and refined until the intended feeling lands for the player.
-      </p>
-      <p>
-        Prototyping is also a communication tool : a way to test concepts against reality, align a team around a shared vision, and validate decisions before investing in full production.
-      </p>
-      <p>
-        I bring a strong sense of <strong>rigour</strong> to everything I do : I pay close attention to details, structure my work carefully, and make sure each decision is intentional. A mechanic, a level, or a system isn't done until it truly works the way it's meant to.
-      </p>
-      <p>
-        I also believe deeply in <strong>playtesting</strong>. Sharing my work with teammates, players, and anyone willing to give honest feedback is an essential part of my process. It keeps me grounded, challenges my assumptions, and consistently leads to better results.
-      </p>
-        <p>
-          I recently completed my <strong>Master's degree in Game Design at ARTFX</strong> and am now actively looking for opportunities aligned with team needs.
-        </p>
-    </div>
-
-    <!-- ── Colonne droite : onglets Skills / Education / Languages ──────── -->
-    <aside class="about-side">
-
-      <!-- Barre d'onglets -->
-      <div class="side-tabs">
-        <button class="side-tab active" data-tab="skills">Skills</button>
-        <button class="side-tab" data-tab="education">Education</button>
+  <main class="wrap" id="top">
+    <section class="card ahd" id="main">
+      <div class="blobs" aria-hidden="true"><i style="right:8%;top:40px;width:560px;height:520px"></i><i style="left:-120px;bottom:-180px;background:rgba(var(--blob2),.3)"></i></div>
+      <div class="a-l">
+        <div><span class="kick">About</span>
+        <h1 class="ah1">Game &amp; <span class="gt">Level</span> Designer<small>based in Montpellier, France</small></h1></div>
+        <span class="status"><i></i>Open to opportunities</span>
+        <a class="btn" href="#contact">Get in touch <span class="ar" aria-hidden="true">→</span></a>
       </div>
-
-      <!-- Panneaux empilés en grid pour le fondu -->
-      <div class="side-panels-wrap">
-
-      <!-- Panneau Skills -->
-      <div class="side-panel active" id="tab-skills">
-        <div class="skill-cat">Game Design</div>
-        <div class="skills-wrap">
-          <span class="skill-pill">3C Design</span>
-          <span class="skill-pill">Game Feel</span>
-          <span class="skill-pill">Systems Design</span>
-          <span class="skill-pill">Rapid Prototyping</span>
-          <span class="skill-pill">Blueprint</span>
-          <span class="skill-pill">Camera System</span>
-        </div>
-
-        <div class="skill-cat">Level Design</div>
-        <div class="skills-wrap">
-          <span class="skill-pill">Pacing</span>
-          <span class="skill-pill">Metrics</span>
-          <span class="skill-pill">Greyboxing</span>
-        </div>
-
-        <div class="skill-cat">QA</div>
-        <div class="skills-wrap">
-          <span class="skill-pill">Bug Tracking</span>
-          <span class="skill-pill">Collision Testing</span>
-        </div>
-
-        <div class="skill-cat">Software</div>
-        <div class="skills-wrap">
-          <span class="skill-pill">Unreal Engine 5</span>
-          <span class="skill-pill">Roblox Studio</span>
-          <span class="skill-pill">Perforce</span>
-          <span class="skill-pill">Git</span>
-          <span class="skill-pill">Photoshop</span>
-          <span class="skill-pill">Google Suite</span>
-          <span class="skill-pill">Office Suite</span>
-        </div>
-
-        <div class="skill-cat">Languages</div>
-        <div class="skills-wrap">
-          <span class="skill-pill skill-pill--fr">French (Native)</span>
-          <span class="skill-pill skill-pill--en">English (Professional)</span>
-        </div>
-
-        <div class="skill-cat">Other</div>
-        <div class="skills-wrap">
-          <span class="skill-pill">Video Editing</span>
-        </div>
+      <div class="aph">
+        <span class="ahalo" aria-hidden="true"></span>
+        <svg class="aorb" aria-hidden="true" viewBox="0 0 320 430"><g transform="rotate(-58 160 215)"><ellipse cx="160" cy="215" rx="190" ry="112"/><g><path d="M0 -8 9 7H-9Z"/><animateMotion dur="9s" repeatCount="indefinite" path="M -30 215 A 190 112 0 1 0 350 215 A 190 112 0 1 0 -30 215 Z"/></g></g></svg>
+        <div class="afr"><div class="aim"><img src="picture/web/portrait.webp" alt="Portrait of Thomas Abate" width="960" height="1278" fetchpriority="high"><span class="atint" aria-hidden="true"></span><span class="ashine" aria-hidden="true"></span></div></div>
       </div>
+    </section>
 
-      <!-- Panneau Education -->
-      <div class="side-panel" id="tab-education">
-        <div class="edu-item">
-          <div class="edu-school">ARTFX</div>
-          <div class="edu-type">Digital Art School</div>
-          <div class="edu-degree">Master's Degree in Game Design — RNCP Level 7</div>
-          <div class="edu-location">
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
-            Montpellier
-          </div>
-        </div>
-        <div class="edu-item">
-          <div class="edu-school">La Salle</div>
-          <div class="edu-type">High School</div>
-          <div class="edu-degree">Scientific High School Diploma, STI2D</div>
-          <div class="edu-location">
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
-            Avignon
-          </div>
-        </div>
+    <section class="abio">
+      <!-- Biographie ← MODIFIABLE -->
+      <div class="card atx">
+        <p>Hello, I'm <strong>Thomas Abate</strong>, a Game / Level Designer with a strong technical background, who discovered his vocation after reading <em>Marc Albinet's</em> <em>"Concevoir un jeu vidéo"</em>, a reading that crystallised a simple belief : <strong>"the heart of our craft lies in the experience lived by the player."</strong></p>
+        <p>I specialise in <strong>rapid prototyping</strong> inside Unreal Engine 5 : test early, fail fast, and pivot even faster. Every mechanic I design starts as a blueprint meant to be discarded, reworked, and refined until the intended feeling lands for the player.</p>
+        <p>Prototyping is also a communication tool : a way to test concepts against reality, align a team around a shared vision, and validate decisions before investing in full production.</p>
+        <p>I bring a strong sense of <strong>rigour</strong> to everything I do : I pay close attention to details, structure my work carefully, and make sure each decision is intentional. A mechanic, a level, or a system isn't done until it truly works the way it's meant to.</p>
+        <p>I also believe deeply in <strong>playtesting</strong>. Sharing my work with teammates, players, and anyone willing to give honest feedback is an essential part of my process. It keeps me grounded, challenges my assumptions, and consistently leads to better results.</p>
+        <p>I recently completed my <strong>Master's degree in Game Design at ARTFX</strong> and am now actively looking for opportunities aligned with team needs.</p>
       </div>
-
-      </div><!-- /.side-panels-wrap -->
-
-    </aside>
-  </div>
-
-  <div class="divider"></div>
-
-  <!-- ════════════════════════════════════════════════════════════════════════
-       SECTION PASSION — Intérêt personnel pour la caméra (photo / film / jeu)
-       ← MODIFIABLE : édite librement le texte
-       ════════════════════════════════════════════════════════════════════════ -->
-  <section class="section-wrap">
-    <div class="section-tag">Personal Interest</div><!-- ← MODIFIABLE -->
-    <h2 class="section-heading reveal">Framing the <span>world</span></h2><!-- ← MODIFIABLE -->
-    <div style="max-width:820px">
-      <p class="reveal" style="font-size:17px;line-height:1.85;color:var(--muted);margin-bottom:20px">
-        Beyond game design, I have a genuine passion for the camera in every form it takes : <strong style="color:var(--text)">photography</strong>, <strong style="color:var(--text)">film</strong>, and the <strong style="color:var(--text)">virtual camera inside games</strong>. How a shot is framed, how a cut is paced, how a lens directs attention, it all feeds directly into the way I think about in-game cameras and player perception.<!-- ← MODIFIABLE -->
-      </p>
-      <p class="reveal" style="font-size:17px;line-height:1.85;color:var(--muted);margin-bottom:0">
-        I also read about cinematography and visual language to sharpen that eye, including <em>"Grammaire du langage filmé"</em> by <strong style="color:var(--text)">Daniel Arijon</strong>.<!-- ← MODIFIABLE -->
-      </p>
-    </div>
-  </section>
-
-  <!-- ════════════════════════════════════════════════════════════════════════
-       SECTION JEUX PRÉFÉRÉS — Pastilles réutilisant le style .skill-pill
-       POUR MODIFIER : ajouter / supprimer / renommer des <span class="skill-pill">
-       ════════════════════════════════════════════════════════════════════════ -->
-  <section class="section-wrap fav-section">
-    <div class="section-tag">Inspirations</div><!-- ← MODIFIABLE -->
-    <h2 class="section-heading reveal">My favorite <span>games</span></h2><!-- ← MODIFIABLE -->
-    <p class="reveal" style="font-size:17px;line-height:1.85;color:var(--muted);max-width:820px;margin:0 auto 40px">
-      The games that shaped the way I think about feel, movement, systems and player experience.<!-- ← MODIFIABLE -->
-    </p>
-    <!-- Une carte = un jeu. Image dans picture/favorite-games/
-         --i = ordre d'apparition (délai en cascade) / .fav-game-note = texte au survol (optionnel) -->
-    <div class="fav-games reveal">
-      <article class="fav-game" style="--i:0">
-        <img src="picture/favorite-games/splinter-cell-chaos-theory.jpg" alt="Splinter Cell: Chaos Theory" loading="lazy">
-        <div class="fav-game-info">
-          <h3 class="fav-game-name">Splinter Cell <span>Chaos Theory</span></h3>
-          <p class="fav-game-note">Light &amp; sound-driven stealth</p>
+      <aside class="card asd">
+        <div class="tabs" role="tablist" aria-label="Skills and education">
+          <button type="button" role="tab" id="t-skills" aria-controls="p-skills" aria-selected="true">Skills</button>
+          <button type="button" role="tab" id="t-edu" aria-controls="p-edu" aria-selected="false" tabindex="-1">Education</button>
         </div>
-      </article>
-      <article class="fav-game" style="--i:1">
-        <img src="picture/favorite-games/halo-combat-evolved.jpg?v=2" alt="Halo: Combat Evolved" loading="lazy">
-        <div class="fav-game-info">
-          <h3 class="fav-game-name">Halo <span>1</span></h3>
-          <p class="fav-game-note">Combat sandbox &amp; level pacing</p>
+        <div class="tp" id="p-skills" role="tabpanel" aria-labelledby="t-skills">
+          <div class="sg" style="animation-delay:0ms"><span class="lab">Game Design</span><div class="chips"><span class="chip c1">3C Design</span><span class="chip c1">Game Feel</span><span class="chip c1">Systems Design</span><span class="chip c1">Rapid Prototyping</span><span class="chip c1">Blueprint</span><span class="chip c1">Camera System</span></div></div>
+          <div class="sg" style="animation-delay:50ms"><span class="lab">Level Design</span><div class="chips"><span class="chip c2">Pacing</span><span class="chip c2">Metrics</span><span class="chip c2">Greyboxing</span></div></div>
+          <div class="sg" style="animation-delay:100ms"><span class="lab">QA</span><div class="chips"><span class="chip c3">Bug Tracking</span><span class="chip c3">Collision Testing</span></div></div>
+          <div class="sg" style="animation-delay:150ms"><span class="lab">Software</span><div class="chips"><span class="chip c1">Unreal Engine 5</span><span class="chip c1">Roblox Studio</span><span class="chip c1">Perforce</span><span class="chip c1">Git</span><span class="chip c1">Photoshop</span><span class="chip c1">Google Suite</span><span class="chip c1">Office Suite</span></div></div>
+          <div class="sg" style="animation-delay:200ms"><span class="lab">Languages</span><div class="chips"><span class="chip c2">French (Native)</span><span class="chip c2">English (Professional)</span></div></div>
+          <div class="sg" style="animation-delay:250ms"><span class="lab">Other</span><div class="chips"><span class="chip c3">Video Editing</span></div></div>
         </div>
-      </article>
-      <article class="fav-game" style="--i:2">
-        <img src="picture/favorite-games/halo-2.jpg?v=2" alt="Halo 2" loading="lazy">
-        <div class="fav-game-info">
-          <h3 class="fav-game-name">Halo <span>2</span></h3>
-          <p class="fav-game-note">Encounter variety &amp; multiplayer</p>
+        <div class="tp" id="p-edu" role="tabpanel" aria-labelledby="t-edu" hidden>
+          <div class="ed"><b>ARTFX</b><span class="lab">Digital Art School · Montpellier</span><p>Master's Degree in Game Design, RNCP Level 7</p></div>
+          <div class="ed"><b>La Salle</b><span class="lab">High School · Avignon</span><p>French Baccalaureate, Science and Technology (STI2D)</p></div>
         </div>
-      </article>
-      <article class="fav-game" style="--i:3">
-        <img src="picture/favorite-games/dofus.jpg" alt="Dofus" loading="lazy">
-        <div class="fav-game-info">
-          <h3 class="fav-game-name">Dofus</h3>
-          <p class="fav-game-note">Tactical turn-based combat</p>
-        </div>
-      </article>
-      <article class="fav-game" style="--i:4">
-        <img src="picture/favorite-games/balatro.jpg" alt="Balatro" loading="lazy">
-        <div class="fav-game-info">
-          <h3 class="fav-game-name">Balatro</h3>
-          <p class="fav-game-note">Systemic loop &amp; emergent builds</p>
-        </div>
-      </article>
-    </div>
-  </section>
+      </aside>
+    </section>
 
-  <!-- ════════════════════════════════════════════════════════════════════════
-       SECTION CONTACT — Email, LinkedIn, Localisation
-       POUR MODIFIER : changer les href et les textes ci-dessous ← MODIFIABLE
-       POUR AJOUTER UN CONTACT : copier un bloc <div class="contact-item">...</div>
-       ════════════════════════════════════════════════════════════════════════ -->
-  <section class="contact-section">
-    <div class="section-tag">Contact</div><!-- ← MODIFIABLE -->
-    <h2 class="section-heading reveal">Open to opportunities</h2><!-- ← MODIFIABLE -->
-    <p class="reveal" style="font-size:15px;color:var(--muted);max-width:480px;line-height:1.75;margin-bottom:0">
-      I'd be genuinely happy to talk about how I work, what drives my design decisions, and my vision of what makes a great player experience. Feel free to reach out.<!-- ← MODIFIABLE -->
-    </p>
+    <section class="card cam">
+      <div class="blobs" aria-hidden="true"><i style="right:-120px;top:-140px;background:rgba(var(--blob2),.26)"></i></div>
+      <!-- Cadre qui suit la souris : net dedans, sombre autour ← MODIFIABLE : remplacer les deux images -->
+      <div class="fw" aria-hidden="true"><img src="picture/web/frame.webp" alt="" loading="lazy"><img class="in" src="picture/web/frame.webp" alt="" loading="lazy"><span class="fb"></span></div>
+      <div class="tx"><span class="kick">Personal Interest</span><h2 class="sh">Framing the <span class="gt">world</span></h2><p>Beyond game design, I have a genuine passion for the camera in every form it takes : <strong>photography</strong>, <strong>film</strong>, and the <strong>virtual camera inside games</strong>. How a shot is framed, how a cut is paced, how a lens directs attention, it all feeds directly into the way I think about in-game cameras and player perception.</p><p>I also read about cinematography and visual language to sharpen that eye, including <em>"Grammaire du langage filmé"</em> by <strong>Daniel Arijon</strong>.</p></div>
+    </section>
 
-    <div class="contact-grid">
-
-      <!-- Email ← MODIFIABLE -->
-      <div class="contact-item">
-        <span class="contact-label">
-          <!-- Icône email (SVG inline) -->
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
-          Email
-        </span>
-        <a href="mailto:thomasabatepro@gmail.com"><!-- ← MODIFIABLE : changer l'adresse email -->
-          <span class="contact-val">thomasabatepro@gmail.com</span><!-- ← MODIFIABLE -->
-        </a>
+    <section class="card a-s">
+      <div><span class="kick">Inspirations</span><h2 class="sh">My favorite <span class="gt">games</span></h2><p class="lead">The games that shaped the way I think about feel, movement, systems and player experience.</p></div>
+      <div class="fav">
+        <article class="fg" data-game="splinter-cell"><div class="im"><img src="picture/favorite-games/splinter-cell-chaos-theory.jpg" alt="Splinter Cell: Chaos Theory" loading="lazy"></div><div class="ov"><h3>Splinter Cell <span>Chaos Theory</span></h3><p>Light &amp; sound-driven stealth</p></div></article>
+        <article class="fg" data-game="halo-1"><div class="im"><img src="picture/favorite-games/halo-combat-evolved.jpg?v=2" alt="Halo: Combat Evolved" loading="lazy"></div><div class="ov"><h3>Halo <span>1</span></h3><p>Combat sandbox &amp; level pacing</p></div></article>
+        <article class="fg" data-game="halo-2"><div class="im"><img src="picture/favorite-games/halo-2.jpg?v=2" alt="Halo 2" loading="lazy"></div><div class="ov"><h3>Halo <span>2</span></h3><p>Encounter variety &amp; multiplayer</p></div></article>
+        <article class="fg" data-game="dofus"><div class="im"><img src="picture/favorite-games/dofus.jpg" alt="Dofus" loading="lazy"></div><div class="ov"><h3>Dofus</h3><p>Tactical turn-based combat</p></div></article>
+        <article class="fg" data-game="balatro"><div class="im"><img src="picture/favorite-games/balatro.jpg" alt="Balatro" loading="lazy"></div><div class="ov"><h3>Balatro</h3><p>Systemic loop &amp; emergent builds</p></div></article>
       </div>
+    </section>
 
-      <!-- LinkedIn ← MODIFIABLE -->
-      <div class="contact-item">
-        <span class="contact-label">
-          <!-- Logo LinkedIn (SVG inline) -->
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.554v-5.57c0-1.328-.024-3.037-1.85-3.037-1.851 0-2.134 1.445-2.134 2.939v5.668H9.358V9h3.414v1.561h.048c.476-.9 1.637-1.85 3.368-1.85 3.6 0 4.265 2.37 4.265 5.455v6.284zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          LinkedIn
-        </span>
-        <a href="https://www.linkedin.com/in/thomas-abate" target="_blank" rel="noopener"><!-- ← MODIFIABLE -->
-          <span class="contact-val">linkedin.com/in/thomas-abate</span><!-- ← MODIFIABLE -->
-        </a>
+    <section class="card a-s last" id="contact">
+      <div class="blobs" aria-hidden="true"><i style="left:30%;top:-160px"></i></div>
+      <div><span class="kick">Contact</span><h2 class="sh">Open to <span class="gt">opportunities</span></h2><p class="lead">I'd be genuinely happy to talk about how I work, what drives my design decisions, and my vision of what makes a great player experience. Feel free to reach out.</p></div>
+      <div class="ctg">
+        <div class="ct"><span class="lab"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-2px;margin-right:8px"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>Email</span><a class="cv" href="mailto:thomasabatepro@gmail.com">thomasabatepro@gmail.com</a><button type="button" class="ghost" data-copy="thomasabatepro@gmail.com" aria-live="polite">Copy email</button></div>
+        <div class="ct"><span class="lab"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-2px;margin-right:8px"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>LinkedIn</span><a class="cv" href="https://www.linkedin.com/in/thomas-abate" target="_blank" rel="noopener">linkedin.com/in/thomas-abate</a></div>
+        <div class="ct"><span class="lab"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-2px;margin-right:8px"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>Location</span><span class="cv">Montpellier, France</span></div>
       </div>
+    </section>
+  </main>
 
-      <!-- Localisation (pas de lien, juste un texte) ← MODIFIABLE -->
-      <div class="contact-item">
-        <span class="contact-label">
-          <!-- Icône pin localisation -->
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
-          Location
-        </span>
-        <span class="contact-val">Montpellier, France</span><!-- ← MODIFIABLE -->
-      </div>
-    </div>
-  </section>
+  <script>
+    /* Framing the world : le cadre suit la souris (ou le doigt), sinon il se déplace seul */
+    (function () {
+      var w = document.querySelector('.fw');
+      w.addEventListener('pointermove', function (e) {
+        var r = w.getBoundingClientRect(), k = function (v) { return Math.max(0, Math.min(56, v * 100 - 22)).toFixed(2) + '%'; };
+        w.classList.add('live');
+        w.style.setProperty('--fx', k((e.clientX - r.left) / r.width));
+        w.style.setProperty('--fy', k((e.clientY - r.top) / r.height));
+      });
+      w.addEventListener('pointerleave', function () {
+        w.classList.remove('live');
+        w.style.removeProperty('--fx'); w.style.removeProperty('--fy');
+      });
+    })();
 
+    /* Onglets Skills / Education (clic et flèches du clavier) */
+    (function () {
+      var tabs = [].slice.call(document.querySelectorAll('.tabs [role="tab"]'));
+      function pick(t) {
+        tabs.forEach(function (x) {
+          var on = x === t;
+          x.setAttribute('aria-selected', on);
+          x.tabIndex = on ? 0 : -1;
+          document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+        });
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { pick(t); });
+        t.addEventListener('keydown', function (e) {
+          if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+          var n = tabs[(i + 1) % tabs.length];
+          pick(n); n.focus();
+        });
+      });
+    })();
+  </script>
 
-  <button id="scrollTopBtn" aria-label="Scroll to top">
-    <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"></polyline></svg>
-  </button>
+  <!-- Menu mobile -->
+  <nav class="mnav" aria-label="Main (mobile)">
+    <a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a href="works.html"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Works</a>
+    <a href="about.html" class="cur"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>About</a>
+    <a href="#contact" class="mc"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Contact</a>
+  </nav>
 
   <div id="scrollBar" class="scroll-bar"></div>
-  <script src="js/data.js?v=23"></script>
-  <script src="js/app.js?v=33"></script>
-  <!-- boids.js = champ de particules reliées (fond animé) — uniquement sur cette page -->
-  <script src="js/boids.js?v=4"></script>
+  <!-- data.js doit être chargé avant app.js, ui.js en dernier avant le script de la page -->
+  <script src="js/data.js?v=18"></script>
+  <script src="js/app.js?v=18"></script>
+  <script src="js/ui.js?v=18"></script>
+  <!-- Analyses des jeux favoris : cachées tant que js/analyses.js est vide -->
+  <script src="js/analyses.js?v=1"></script>
+  <script src="js/analysis.js?v=3"></script>
 </body>
 </html>

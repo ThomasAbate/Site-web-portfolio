@@ -2,209 +2,65 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0E0C17">
 
-  <!-- Titre de l'onglet — mis à jour dynamiquement par JavaScript (renderProject dans app.js)
-       avec le format "NOM DU PROJET | Thomas Abate" -->
+  <!-- Titre de l'onglet et description ← MODIFIABLE -->
   <title>Project | Thomas Abate</title>
-  <meta name="description" content="Project case study — Thomas Abate portfolio.">
+  <meta name="description" content="Project case study, Thomas Abate portfolio.">
 
   <link rel="icon" type="image/png" href="picture/Logo%20Web.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=49">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/aurore.css?v=18">
 </head>
-<body>
-
+<body class="au">
   <div class="page-transition" id="pageTransition"></div>
+  <a class="skip" href="#pRoot">Skip to content</a>
 
-  <!-- ════════════════════════════════════════════════════════════════════════
-       NAVIGATION — Identique sur toutes les pages
-       ════════════════════════════════════════════════════════════════════════ -->
-  <nav>
-    <a class="nav-logo" href="index.html">Thomas Abate</a>
-    <ul class="nav-links" id="navList">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="works.html">Work</a></li>
-      <li><a href="about.html">About</a></li>
-    </ul>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
-    </button>
+  <!-- Menu ordinateur -->
+  <header class="top">
+    <nav class="top-in" aria-label="Main">
+      <a class="top-name" href="index.html">thomasabate.com</a>
+      <ul class="nav-links" id="navList">
+        <li><a class="nl" href="index.html">Home</a></li>
+        <li><a class="nl cur" href="works.html">Works</a></li>
+        <li><a class="nl" href="about.html">About</a></li>
+        <li><a class="btn" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="wrap" id="top">
+    <!-- Tout le contenu du projet est créé par js/project.js à partir de js/data.js -->
+    <main class="wrap" id="pRoot" style="padding:0;width:100%;max-width:none"></main>
+
+    <footer class="card foot" id="contact">
+      <div class="blobs" aria-hidden="true"><i style="left:35%;top:-60px;background:rgba(var(--blob2),.32)"></i></div>
+      <h2>let's talk</h2>
+      <div class="acts">
+        <!-- ← MODIFIABLE : adresse email et LinkedIn -->
+        <a class="btn" href="about.html#contact">Get in touch <span class="ar" aria-hidden="true">→</span></a>
+        <button type="button" class="ghost" data-copy="thomasabatepro@gmail.com" aria-live="polite">Copy email</button>
+        <a class="ghost" href="https://www.linkedin.com/in/thomas-abate" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Menu mobile -->
+  <nav class="mnav" aria-label="Main (mobile)">
+    <a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a href="works.html" class="cur"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Works</a>
+    <a href="about.html"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>About</a>
+    <a href="#contact" class="mc"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Contact</a>
   </nav>
 
-  <!-- ════════════════════════════════════════════════════════════════════════
-       LIEN RETOUR — "← All Projects"
-       Ramène à la page Works. Styles dans .back-link dans style.css.
-       ← MODIFIABLE : changer le texte "All Projects" si besoin
-       ════════════════════════════════════════════════════════════════════════ -->
-  <!-- ════════════════════════════════════════════════════════════════════════
-       BANNIÈRE DU PROJET — Image + Gradient + Texte superposé
-       Tout le contenu est injecté par renderProject() dans app.js.
-       ════════════════════════════════════════════════════════════════════════ -->
-  <div class="project-banner" id="projectBanner">
-    <!-- Image de la bannière — src="" rempli par JavaScript -->
-    <img src="" alt="">
-
-    <!-- Dégradé en fondu de l'image vers la couleur de fond (défini dans style.css) -->
-    <div class="project-banner-gradient"></div>
-
-    <!-- Lien retour positionné en haut de la bannière -->
-    <a class="back-link" href="works.html">
-      <svg width="20" height="14" viewBox="0 0 14 10" fill="none">
-        <path d="M13 5H1M6 1L2 5l4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      All Projects
-    </a>
-
-    <!-- Texte positionné en bas de la bannière -->
-    <div class="project-banner-content">
-      <div class="project-tag-row">
-        <div class="project-tag" id="projectTag"></div>
-        <!-- Badge "Work in Progress" — affiché seulement si project.wip === true dans data.js
-             Visibilité/texte gérés par renderProject() dans app.js ← MODIFIABLE -->
-        <span class="wip-badge" id="projectWipBadge" style="display:none">Work in Progress</span>
-      </div>
-      <h1 class="project-title" id="projectTitle"></h1>
-      <p class="project-subtitle" id="projectSubtitle"></p>
-    </div>
-  </div>
-
-  <!-- ════════════════════════════════════════════════════════════════════════
-       CORPS DU PROJET — Deux colonnes : description + sidebar
-       - Colonne principale : texte d'intro + liste de points clés (bullets)
-       - Sidebar : métadonnées rapides (catégorie, année, moteur)
-       Passe à 1 colonne sur tablette (CSS @media max-width: 1100px)
-       ════════════════════════════════════════════════════════════════════════ -->
-  <div class="project-body">
-
-    <!-- ── Description principale ─────────────────────────────────────────
-         - id="projectIntro"   : paragraphe d'intro injecté par JavaScript
-         - id="projectBullets" : liste des points clés injectée par JavaScript
-         Les données viennent des champs "intro" et "bullets" dans data.js -->
-    <div class="project-description">
-      <p class="project-intro" id="projectIntro"></p>
-      <ul class="project-bullets" id="projectBullets">
-        <!-- Les <li class="bullet-item"> sont créés par renderProject() dans app.js -->
-      </ul>
-    </div>
-
-    <!-- ── Sidebar : informations rapides ─────────────────────────────────
-         - id="sideCategory" : injecté par JavaScript depuis project.categoryLabel
-         - id="sideYear"     : injecté par JavaScript depuis project.year
-         POUR AJOUTER UNE INFO dans la sidebar :
-           1. Ajouter un bloc <div class="sidebar-block">...</div> ici
-           2. Donner un id au .sidebar-value
-           3. Appeler setText('monId', project.maValeur) dans renderProject() dans app.js -->
-    <aside class="project-sidebar">
-      <div class="sidebar-block">
-        <div class="sidebar-label">Category</div>
-        <div class="sidebar-value" id="sideCategory"></div><!-- Ex: "Game Jam" -->
-      </div>
-      <div class="sidebar-block">
-        <div class="sidebar-label">Year</div>
-        <div class="sidebar-value" id="sideYear"></div><!-- Ex: "2024" -->
-      </div>
-      <!-- Moteur de jeu — Unreal Engine 5 par défaut, sauf si project.engineName /
-           project.engineLogo est défini dans data.js
-           Injecté par renderProject() dans app.js ← MODIFIABLE -->
-      <div class="sidebar-block">
-        <div class="sidebar-label">Engine</div>
-        <div class="sidebar-value sidebar-engine">
-          <img class="ue-logo" id="sideEngineLogo" src="picture/icons-unreal-engine-500.png" alt="Unreal Engine" aria-hidden="true">
-          <span id="sideEngineName">Unreal Engine 5</span>
-        </div>
-      </div>
-    </aside>
-  </div>
-
-  <!-- Section Download — injectée dynamiquement par app.js, cachée si aucun lien -->
-  <div class="project-download-wrap" id="downloadSection" style="display:none">
-    <div class="section-sublabel">Download</div>
-    <div class="download-links" id="downloadLinks"></div>
-  </div>
-
-  <!-- ════════════════════════════════════════════════════════════════════════
-       SECTION TRAILER — Vidéo YouTube du projet
-       - L'iframe est chargée paresseusement par initLazyVideo() dans app.js
-       - Si project.trailerID est null, cette section est cachée par JavaScript
-       ════════════════════════════════════════════════════════════════════════ -->
-  <div class="project-trailer-wrap" id="trailerSection">
-    <!-- Label au-dessus ← MODIFIABLE -->
-    <div class="section-sublabel">Gameplay Trailer</div>
-    <!-- Boîte ratio 16:9 — l'iframe occupe 100% en position absolue -->
-    <div class="trailer-box">
-      <!-- src="" = vide par défaut, rempli par initLazyVideo() dans app.js -->
-      <iframe id="trailerFrame" src="" title="Project trailer" allowfullscreen
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
-      </iframe>
-      <!-- Placeholder affiché si pas de trailerID — caché par JS quand une vidéo existe -->
-      <div class="trailer-placeholder" id="trailerPlaceholder">
-        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.3">
-          <polygon points="5 3 19 12 5 21 5 3"/>
-        </svg>
-        <span>Gameplay footage coming soon</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Deuxième vidéo optionnelle — cachée si trailerID2 absent dans data.js -->
-  <div class="project-trailer-wrap" id="trailerSection2" style="display:none">
-    <div class="section-sublabel">Gameplay Video</div>
-    <div class="trailer-box">
-      <iframe id="trailerFrame2" src="" title="Project video 2" allowfullscreen
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
-      </iframe>
-    </div>
-  </div>
-
-  <!-- ════════════════════════════════════════════════════════════════════════
-       SECTION GALERIE — Carrousel d'images
-       - Les slides sont injectés par renderProject() dans app.js
-       - Si project.gallery est vide [], cette section est cachée par JavaScript
-       - Un clic sur une image ouvre la lightbox
-       ════════════════════════════════════════════════════════════════════════ -->
-  <div class="project-gallery-wrap" id="gallerySection">
-    <!-- Label au-dessus ← MODIFIABLE -->
-    <div class="section-sublabel">Gallery</div>
-    <div class="gallery-grid" id="galleryGrid">
-      <!-- Le filmstrip (piste défilante + boutons flèches + compteur) est créé par app.js -->
-    </div>
-  </div>
-
-  <!-- ════════════════════════════════════════════════════════════════════════
-       NAVIGATION ENTRE PROJETS — Boutons Précédent / Suivant
-       - Les href et textes sont mis à jour par renderProject() dans app.js
-       - Le bouton est caché (visibility: hidden) s'il n'y a pas de projet adjacent
-       ════════════════════════════════════════════════════════════════════════ -->
-  <div class="divider" style="margin:0 56px"></div>
-  <div class="project-nav">
-    <!-- Bouton "← Projet précédent" -->
-    <a class="btn-filled" id="prevProject" href="works.html">
-      <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
-        <path d="M13 5H1M6 1L2 5l4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      Previous Project
-    </a>
-    <!-- Bouton "Projet suivant →" -->
-    <a class="btn-filled" id="nextProject" href="works.html">
-      Next Project
-      <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
-        <path d="M1 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </a>
-  </div>
-
-
-  <button id="scrollTopBtn" aria-label="Scroll to top">
-    <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"></polyline></svg>
-  </button>
-
   <div id="scrollBar" class="scroll-bar"></div>
-  <!-- data.js doit être chargé avant app.js -->
-  <script src="js/data.js?v=23"></script>
-  <script src="js/app.js?v=33"></script>
-  <script src="js/boids.js?v=4"></script>
+  <!-- data.js doit être chargé avant app.js, ui.js en dernier avant le script de la page -->
+  <script src="js/data.js?v=18"></script>
+  <script src="js/app.js?v=18"></script>
+  <script src="js/ui.js?v=18"></script>
+  <script src="js/project.js?v=18"></script>
 </body>
 </html>

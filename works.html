@@ -2,86 +2,79 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0E0C17">
 
-  <!-- Titre de l'onglet ← MODIFIABLE -->
+  <!-- Titre de l'onglet et description ← MODIFIABLE -->
   <title>Works | Thomas Abate</title>
-  <meta name="description" content="All projects by Thomas Abate — Game Jam, Personal, and School projects in Unreal Engine.">
+  <meta name="description" content="All projects by Thomas Abate: Game Jam, Personal, and School projects in Unreal Engine.">
 
   <link rel="icon" type="image/png" href="picture/Logo%20Web.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=49">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/aurore.css?v=18">
 </head>
-<body>
-
+<body class="au in">
   <div class="page-transition" id="pageTransition"></div>
+  <a class="skip" href="#wGrid">Skip to content</a>
 
-  <!-- ════════════════════════════════════════════════════════════════════════
-       NAVIGATION — Identique sur toutes les pages
-       ════════════════════════════════════════════════════════════════════════ -->
-  <nav>
-    <a class="nav-logo" href="index.html">Thomas Abate</a>
-    <ul class="nav-links" id="navList">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="works.html">Work</a></li>
-      <li><a href="about.html">About</a></li>
-    </ul>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-
-  <!-- ════════════════════════════════════════════════════════════════════════
-       EN-TÊTE DE LA PAGE WORKS — Titre + Barre de filtres
-       ════════════════════════════════════════════════════════════════════════ -->
-  <header class="works-header">
-    <!-- Petit label au-dessus du titre ← MODIFIABLE -->
-    <div class="section-tag">Portfolio</div>
-
-    <!-- Titre de la page — mis à jour dynamiquement par JavaScript quand on filtre
-         id="worksPageTitle" est requis par app.js pour animer le changement de titre
-         ← MODIFIABLE : changer le texte initial si besoin -->
-    <h1 class="section-heading" style="margin-bottom:48px" id="worksPageTitle">All <span>Projects</span></h1>
-
-    <!-- ── Boutons de filtre de catégorie ─────────────────────────────────
-         data-cat = valeur transmise à getProjectsByCategory() dans data.js
-         Valeurs possibles : 'all', 'personal', 'school', 'gamejam'
-         La classe .active est gérée par JavaScript (app.js → renderWorks)
-         POUR AJOUTER UNE CATÉGORIE :
-           1. Ajouter un bouton ici avec le bon data-cat
-           2. Ajouter la catégorie dans CATEGORY_ORDER dans data.js
-           3. Ajouter le titre dans TITLES dans renderWorks() de app.js
-         ← MODIFIABLE : changer le texte affiché sur les boutons -->
-    <div class="filter-bar">
-      <button class="filter-btn active" data-cat="all">All</button>
-      <button class="filter-btn" data-cat="personal">Personal</button>
-      <button class="filter-btn" data-cat="school">School</button>
-      <button class="filter-btn" data-cat="gamejam">Game Jam</button>
-    </div>
+  <!-- Menu ordinateur -->
+  <header class="top">
+    <nav class="top-in" aria-label="Main">
+      <a class="top-name" href="index.html">thomasabate.com</a>
+      <ul class="nav-links" id="navList">
+        <li><a class="nl" href="index.html">Home</a></li>
+        <li><a class="nl cur" href="works.html">Works</a></li>
+        <li><a class="nl" href="about.html">About</a></li>
+        <li><a class="btn" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <!-- ════════════════════════════════════════════════════════════════════════
-       GRILLE DES PROJETS
-       - Injectée dynamiquement par renderWorks() dans app.js
-       - Les projets viennent de data.js
-       - Pour modifier l'ordre/les projets : éditer data.js
-       - Pour modifier le style de la grille : éditer .works-grid dans style.css
-       ════════════════════════════════════════════════════════════════════════ -->
-  <main class="works-grid" id="worksGrid">
-    <!-- Les cartes de projets sont créées dynamiquement par app.js (renderWorks) -->
-  </main>
+  <div class="wrap" id="top">
+    <!-- En-tête : titre + filtres. data-cat = catégorie dans data.js -->
+    <section class="card whd">
+      <div class="blobs" aria-hidden="true"><i style="left:10%;top:-160px"></i><i style="right:-80px;bottom:-240px;background:rgba(var(--blob2),.3)"></i></div>
+      <div><span class="kick">Portfolio</span><h1 class="wh1"><span id="wTitle">All</span> <span class="gt">Projects</span></h1></div>
+      <div class="wfl">
+        <span class="lab" id="wCount" aria-live="polite"></span>
+        <div class="flt" role="group" aria-label="Filter projects">
+          <button type="button" data-cat="all">All</button>
+          <button type="button" data-cat="personal">Personal</button>
+          <button type="button" data-cat="school">School</button>
+          <button type="button" data-cat="gamejam">Game Jam</button>
+        </div>
+      </div>
+    </section>
+    <!-- Cartes créées par js/works.js à partir de js/data.js -->
+    <main class="wgrid" id="wGrid" tabindex="-1"></main>
 
+    <footer class="card foot" id="contact">
+      <div class="blobs" aria-hidden="true"><i style="left:35%;top:-60px;background:rgba(var(--blob2),.32)"></i></div>
+      <h2>let's talk</h2>
+      <div class="acts">
+        <!-- ← MODIFIABLE : adresse email et LinkedIn -->
+        <a class="btn" href="about.html#contact">Get in touch <span class="ar" aria-hidden="true">→</span></a>
+        <button type="button" class="ghost" data-copy="thomasabatepro@gmail.com" aria-live="polite">Copy email</button>
+        <a class="ghost" href="https://www.linkedin.com/in/thomas-abate" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </footer>
+  </div>
 
-  <button id="scrollTopBtn" aria-label="Scroll to top">
-    <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"></polyline></svg>
-  </button>
+  <!-- Menu mobile -->
+  <nav class="mnav" aria-label="Main (mobile)">
+    <a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a href="works.html" class="cur"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Works</a>
+    <a href="about.html"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>About</a>
+    <a href="#contact" class="mc"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Contact</a>
+  </nav>
 
-  <!-- data.js doit être chargé avant app.js -->
   <div id="scrollBar" class="scroll-bar"></div>
-  <script src="js/data.js?v=23"></script>
-  <script src="js/app.js?v=33"></script>
-  <script src="js/boids.js?v=4"></script>
+  <!-- data.js doit être chargé avant app.js, ui.js en dernier avant le script de la page -->
+  <script src="js/data.js?v=18"></script>
+  <script src="js/app.js?v=18"></script>
+  <script src="js/ui.js?v=18"></script>
+  <script src="js/works.js?v=18"></script>
 </body>
 </html>

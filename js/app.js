@@ -1065,6 +1065,7 @@ function setText(id, text) {
 
 /* ── Orbes d'ambiance — injectées dans le <body> de toutes les pages ─────── */
 function initAnimBg() {
+  if (document.body.classList.contains('au')) return; /* Nouveau design : pas d'orbes */
   const bg = document.createElement('div');
   bg.className = 'bg-anim';
   /* 3 orbes positionnées différemment, animées par CSS (keyframes orbFloat) */
@@ -1634,6 +1635,7 @@ function initScrollBar() {
    SCROLL FADE — Les sections apparaissent/disparaissent selon leur position écran
    ───────────────────────────────────────────────────────────────────────────── */
 function initScrollFade() {
+  if (document.body.classList.contains('au')) return; /* Nouveau design : pas de parallax sur les textes */
   /* ── Sections : fade + parallax rapide ──────────────────────────────────── */
   const sectionEls = Array.from(document.querySelectorAll(
     'section:not(.hero):not(.about-hero):not(.works-header), .about-grid, .project-body, .project-trailer-wrap, .project-gallery-wrap'

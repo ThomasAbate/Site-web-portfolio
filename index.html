@@ -1,320 +1,139 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0E0C17">
 
-  <!-- Titre de l'onglet du navigateur ← MODIFIABLE -->
+  <!-- Titre de l'onglet et description ← MODIFIABLE -->
   <title>Thomas Abate | Game / Level Designer</title>
+  <meta name="description" content="Portfolio of Thomas Abate, Game &amp; Level Designer with a strong technical background, specialising in Unreal Engine prototyping, Blueprint scripting, 3C design, and systemic gameplay.">
 
-  <!-- Description pour les moteurs de recherche (SEO) ← MODIFIABLE -->
-  <meta name="description" content="Portfolio of Thomas Abate — Game & Level Designer with a strong technical background, specialising in Unreal Engine prototyping, Blueprint scripting, 3C design, and systemic gameplay.">
-
-  <!-- Favicon (icône dans l'onglet) ← MODIFIABLE : remplace le fichier dans Site_Web_Ico/ -->
   <link rel="icon" type="image/png" href="picture/Logo%20Web.png">
-
-  <!-- Chargement de la police Inter depuis Google Fonts
-       preconnect = établit la connexion à l'avance pour accélérer le chargement -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Feuille de style principale du site -->
-  <link rel="stylesheet" href="style.css?v=49">
-
-  <!-- Loader : skippé uniquement si on vient d'un lien interne (pas sur F5/refresh) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/aurore.css?v=18">
   <script>
-    /* Empêche le navigateur de restaurer la position de scroll au rechargement */
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    window.scrollTo(0, 0);
-
-    /* Le flag est posé par initPageTransitions() juste avant chaque navigation interne.
-       F5 / ouverture directe / nouvel onglet ne posent jamais ce flag → loader visible. */
-    if (sessionStorage.getItem('internalNav')) {
-      sessionStorage.removeItem('internalNav'); /* consommé une seule fois */
-      document.documentElement.classList.add('loader-skip');
-    }
-
-    /* Bloque le scroll pendant le loader (sauf si loader ignoré) */
-    if (!document.documentElement.classList.contains('loader-skip')) {
-      document.documentElement.style.overflow = 'hidden';
-    }
-
-    window.addEventListener('load', function () {
-      var l = document.getElementById('loader');
-      if (l) setTimeout(function () {
-        l.remove();
-        document.documentElement.style.overflow = '';
-      }, 5100);
-    });
-
-    document.addEventListener('DOMContentLoaded', function () {
-      if (document.documentElement.classList.contains('loader-skip')) return;
-      var pct = document.getElementById('loaderPct');
-      if (!pct) return;
-      var BAR_DELAY    = 600;
-      var BAR_DURATION = 3500;
-      setTimeout(function () {
-        var t0 = performance.now();
-        function tick() {
-          var p = Math.min(1, (performance.now() - t0) / BAR_DURATION);
-          pct.textContent = String(Math.round(p * 100)).padStart(3, '0') + '%';
-          if (p < 1) requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
-      }, BAR_DELAY);
-    });
+    /* Intro : une fois par session. Ignorée si on arrive par un lien interne, une ancre,
+       ou si le visiteur a demandé moins d'animations. Sans JavaScript, elle ne s'affiche pas. */
+    (function () {
+      var skip = matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash.length > 1;
+      try {
+        if (sessionStorage.getItem('internalNav') || sessionStorage.getItem('ta-intro')) skip = true;
+        sessionStorage.removeItem('internalNav');
+        sessionStorage.setItem('ta-intro', '1');
+      } catch (e) {}
+      if (skip) return;
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      document.documentElement.classList.add('intro');
+    })();
   </script>
 </head>
-<body>
+<body class="au in">
+  <div class="page-transition" id="pageTransition"></div>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- ════════════════════════════════════════════════════════════════════════
-       LOADING SCREEN — Affiché au premier chargement de la page d'accueil
-       Disparaît automatiquement après ~3 secondes via animation CSS + JS
-       ════════════════════════════════════════════════════════════════════════ -->
-  <div id="loader" aria-hidden="true">
-    <div class="loader-inner">
-      <p class="loader-welcome">Welcome</p>
-      <h1 class="loader-name"><span class="loader-thomas">Thomas</span><span class="loader-name-accent">Abate</span></h1>
-      <div class="loader-bar-wrap">
-        <div class="loader-bar-track">
-          <div class="loader-bar-fill"></div>
-        </div>
-        <span class="loader-pct" id="loaderPct">000%</span>
-      </div>
+  <!-- Écran d'intro (géré par js/home.js) -->
+  <div class="ld" id="ld" aria-hidden="true">
+    <svg class="orb draw" viewBox="0 0 1000 500" preserveAspectRatio="none"><ellipse pathLength="1" cx="500" cy="250" rx="490" ry="200" transform="rotate(-6 500 250)"/></svg>
+    <svg class="os pad-tri" aria-hidden="true" viewBox="0 0 24 24" style="width:30px;left:9vw;top:16vh;animation-delay:0.6s"><path d="M12 3.5 22 20.5H2Z"/></svg><svg class="os pad-cir" aria-hidden="true" viewBox="0 0 24 24" style="width:20px;left:86vw;top:22vh;animation-delay:0.9s"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18Z"/></svg><svg class="os pad-cro" aria-hidden="true" viewBox="0 0 24 24" style="width:26px;left:80vw;top:76vh;animation-delay:1.2s"><path d="M4 4 20 20M20 4 4 20"/></svg><svg class="os pad-squ" aria-hidden="true" viewBox="0 0 24 24" style="width:16px;left:14vw;top:78vh;animation-delay:1.4s"><path d="M4 4H20V20H4Z"/></svg><svg class="os pad-cir" aria-hidden="true" viewBox="0 0 24 24" style="width:14px;left:48vw;top:9vh;animation-delay:1.0s"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18Z"/></svg><svg class="os pad-tri" aria-hidden="true" viewBox="0 0 24 24" style="width:18px;left:56vw;top:88vh;animation-delay:1.6s"><path d="M12 3.5 22 20.5H2Z"/></svg>
+    <div class="ldi">
+      <p class="lwel">Welcome</p>
+      <p class="lname"><span class="lw"><span class="L" style="--i:0">T</span><span class="L" style="--i:1">h</span><span class="L" style="--i:2">o</span><span class="L" style="--i:3">m</span><span class="L" style="--i:4">a</span><span class="L" style="--i:5">s</span></span><span class="lw lw2"><span class="L" style="--i:6">A</span><span class="L" style="--i:7">b</span><span class="L" style="--i:8">a</span><span class="L" style="--i:9">t</span><span class="L" style="--i:10">e</span></span><svg class="sweep pad-tri" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3.5 22 20.5H2Z"/></svg></p>
+      <div class="lbar"><div class="ltrack"><div class="lfill"></div></div><span class="lslot">000%</span></div>
     </div>
   </div>
 
-  <!-- Overlay de transition de page — doit être le premier élément du body
-       pour bloquer le rendu dès le premier frame (évite le flicker) -->
-  <div class="page-transition" id="pageTransition"></div>
+  <!-- Menu ordinateur -->
+  <header class="top">
+    <nav class="top-in" aria-label="Main">
+      <a class="top-name" href="#top">thomasabate.com</a>
+      <ul class="nav-links" id="navList">
+        <li><a class="nl cur" href="#top" aria-current="page">Home</a></li>
+        <li><a class="nl" href="works.html">Works</a></li>
+        <li><a class="nl" href="about.html">About</a></li>
+        <li><a class="btn" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-  <!-- ════════════════════════════════════════════════════════════════════════
-       NAVIGATION — Barre fixe en haut de chaque page
-       Identique sur les 4 pages HTML. Pour modifier les liens, édite les 4 fichiers.
-       - .nav-logo  : nom / logo à gauche ← MODIFIABLE
-       - .nav-links : liens de navigation ← MODIFIABLE (ajouter/supprimer des <li>)
-       - .nav-toggle : bouton hamburger mobile (géré par app.js)
-       ════════════════════════════════════════════════════════════════════════ -->
-  <nav>
-    <a class="nav-logo" href="index.html">Thomas Abate</a><!-- ← MODIFIABLE -->
-    <ul class="nav-links" id="navList">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="works.html">Work</a></li>
-      <li><a href="about.html">About</a></li>
-    </ul>
-    <!-- Bouton hamburger (3 barres) — visible uniquement sur mobile (CSS le cache sur desktop) -->
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
+  <main id="main">
+  <div class="wrap" id="top">
+    <!-- Hero ← MODIFIABLE -->
+    <section class="card h-hero">
+      <div class="blobs" aria-hidden="true"><i style="left:18%;top:80px;width:560px;height:520px;background:rgba(var(--blob1),.4)"></i><i style="right:6%;top:200px;width:520px;height:480px;background:rgba(var(--blob2),.42)"></i></div>
+      <div class="h-mid">
+        <svg class="orb draw" aria-hidden="true" viewBox="0 0 900 260" preserveAspectRatio="none"><ellipse pathLength="1" cx="450" cy="130" rx="440" ry="116" transform="rotate(-7 450 130)"/></svg>
+        <svg class="star tri pad-tri" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3.5 22 20.5H2Z"/></svg><svg class="star cir pad-cir" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18Z"/></svg><svg class="star cro pad-cro" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4 20 20M20 4 4 20"/></svg><svg class="star squ pad-squ" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4H20V20H4Z"/></svg>
+        <h1 class="hn"><span>Thomas</span> <span>Abate</span></h1>
+        <p class="h-role h-fade"><span class="gt">Game / Level Designer</span></p>
+      </div>
+      <div class="h-bot h-fade">
+        <span>Montpellier, France</span>
+        <a class="ghost" href="#work">See my work ↓</a>
+        <span class="status"><i></i>Open to opportunities</span>
+      </div>
+    </section>
+
+    <!-- Demo reel : la vidéo s'ouvre au clic (identifiant YouTube dans js/home.js) -->
+    <button type="button" class="card reel" id="reel" aria-label="Watch Demo Reel in fullscreen">
+      <span class="blobs" aria-hidden="true"><i style="left:-120px;bottom:-160px"></i></span>
+      <span class="reel-t"><span class="big">Demo Reel</span></span>
+      <span class="reel-v"><img src="picture/web/reel.webp" alt="" width="1280" height="720" loading="lazy"><span class="pb"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
     </button>
+
+    <!-- Projets : homeFeatured dans js/data.js -->
+    <section class="h-work" id="work">
+      <div><span class="kick">Selected Works</span><h2>Last <span class="gt">Works</span></h2></div>
+      <div id="hStack" style="display:flex;flex-direction:column;gap:40px"></div>
+      <div class="center"><a class="ghost" href="works.html">View All Projects</a></div>
+    </section>
+
+    <!-- Extrait About ← MODIFIABLE -->
+    <section class="card h-about" id="about">
+      <div class="blobs" aria-hidden="true"><i style="right:-80px;top:-60px;width:520px"></i></div>
+      <div class="aph">
+        <span class="ahalo" aria-hidden="true"></span>
+        <svg class="aorb" aria-hidden="true" viewBox="0 0 320 430"><g transform="rotate(-58 160 215)"><ellipse cx="160" cy="215" rx="190" ry="112"/><g><path d="M0 -8 9 7H-9Z"/><animateMotion dur="9s" repeatCount="indefinite" path="M -30 215 A 190 112 0 1 0 350 215 A 190 112 0 1 0 -30 215 Z"/></g></g></svg>
+        <div class="afr"><div class="aim"><img src="picture/web/portrait.webp" alt="Portrait of Thomas Abate" width="960" height="1278" loading="lazy"><span class="atint" aria-hidden="true"></span><span class="ashine" aria-hidden="true"></span></div></div>
+      </div>
+      <div class="tx">
+        <span class="kick">Who I Am</span>
+        <h2>Designing with <span class="gt">intent</span></h2>
+        <p>I'm a <strong>Game / Level Designer</strong> specialising in rapid prototyping and polished gameplay systems, from single-player experiences to live, systems-driven games. I bring a real technical foundation in <strong>Unreal Engine 5</strong>: I prototype my own mechanics in Blueprints, which lets me quickly test an intention and iterate until the intended feel is right.</p>
+        <a class="ghost" href="about.html">More About Me <span class="ar" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <footer class="card h-foot" id="contact">
+      <div class="blobs" aria-hidden="true"><i style="left:34%;top:40px;width:520px;background:rgba(var(--blob2),.34)"></i></div>
+      <div class="lt"><svg class="orb" aria-hidden="true" viewBox="0 0 700 160" preserveAspectRatio="none"><ellipse cx="350" cy="80" rx="345" ry="70" transform="rotate(-5 350 80)"/></svg><svg class="star pad-cir" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18Z"/></svg><h2>let's talk</h2></div>
+      <div class="acts">
+        <a class="btn" href="about.html#contact">Get in touch <span class="ar" aria-hidden="true">→</span></a>
+        <button type="button" class="ghost" data-copy="thomasabatepro@gmail.com" aria-live="polite">Copy email</button>
+        <a class="ghost" href="https://www.linkedin.com/in/thomas-abate" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <div class="end"><span>Thomas Abate</span><span>2026</span><span>Game / Level Designer</span></div>
+    </footer>
+  </div>
+  </main>
+
+  <dialog class="rm" id="reelDlg" aria-label="Demo Reel"><div></div><button type="button" class="arw" aria-label="Close" autofocus>✕</button></dialog>
+
+  <!-- Menu mobile -->
+  <nav class="mnav" aria-label="Main (mobile)">
+    <a href="#top" class="cur"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a href="works.html"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Works</a>
+    <a href="about.html"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>About</a>
+    <a href="#contact" class="mc"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Contact</a>
   </nav>
 
-  <!-- ════════════════════════════════════════════════════════════════════════
-       HERO — Grande section d'accueil (plein écran)
-       Contient : fond animé orange, vidéo de fond, calque assombrisseur, texte
-       ════════════════════════════════════════════════════════════════════════ -->
-  <section class="hero">
-
-    <!-- Fond animé (halo orange) — animé par CSS, styles dans .hero-anim-bg -->
-    <div class="hero-anim-bg"></div>
-
-    <!-- Vidéo YouTube de fond lue en boucle (muette, sans contrôles) -->
-    <div class="hero-video-bg" aria-hidden="true">
-      <iframe id="heroBgVideo"
-        src="https://www.youtube.com/embed/lKkg2NGqUbM?autoplay=1&mute=1&loop=1&playlist=lKkg2NGqUbM&controls=0&disablekb=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&vq=hd1080"
-        allow="autoplay; encrypted-media"
-        frameborder="0">
-      </iframe>
-      <div class="hero-video-shield"></div>
-    </div>
-
-    <!-- Calque sombre semi-transparent par-dessus la vidéo -->
-    <div class="hero-video-overlay"></div>
-
-    <!-- Tag décoratif côté droit ← MODIFIABLE -->
-    <div class="hero-deco" aria-hidden="true">Game Design</div>
-
-    <!-- Contenu principal : eyebrow + nom en deux lignes + titre -->
-    <div class="hero-content">
-      <!-- Petit texte en haut ← MODIFIABLE -->
-      <div class="hero-eyebrow">Portfolio / Level & Game Design</div>
-
-      <!-- Grand nom en deux lignes avec flèche verticale à gauche -->
-      <div class="hero-name-wrap">
-        <div class="hero-name-arrow" aria-hidden="true">
-          <div class="hero-name-arrow-line"></div>
-        </div>
-        <h1 class="hero-name">
-          THOMAS<br>
-          <span class="hero-name-accent">ABATE</span>
-        </h1>
-      </div>
-
-      <!-- Ligne décorative -->
-      <div class="hero-divider"></div>
-
-      <!-- Sous-titre (spécialité) ← MODIFIABLE -->
-      <p class="hero-title">Game / Level Designer</p>
-    </div>
-
-    <!-- Indicateur de scroll (desktop uniquement, caché sur mobile) -->
-    <div class="hero-scroll" aria-hidden="true">Scroll</div>
-  </section>
-
-  <!-- ════════════════════════════════════════════════════════════════════════
-       DEMO REEL — Section vidéo YouTube
-       - La vidéo se charge paresseusement (quand la section est visible)
-       - Au survol : la vidéo joue (muette)
-       - Au clic : ouvre un modal plein écran avec son
-       - Géré par initReel() dans app.js
-       POUR CHANGER LA VIDÉO :
-         1. Changer data-src ci-dessous (vidéo en hover muette)
-         2. Changer MODAL_SRC dans app.js ligne ~200 (vidéo dans le modal)
-       ════════════════════════════════════════════════════════════════════════ -->
-  <section class="reel-section" id="reel">
-    <div class="reel-top">
-      <!-- Titre de la section ← MODIFIABLE -->
-      <h2 class="reel-heading reveal">Demo Reel</h2>
-    </div>
-    <div class="reel-player-wrap reveal">
-      <div class="reel-frame">
-        <!-- iframe YouTube — le src est vide, il sera rempli par app.js
-             data-src = URL source réelle, lue par JavaScript
-             ← MODIFIABLE : remplace l'ID YouTube (e88P-_075KE) dans data-src -->
-        <iframe
-          id="reelIframe"
-          data-src="https://www.youtube.com/embed/e88P-_075KE?rel=0&modestbranding=1&color=white&autoplay=1&mute=1&loop=1&playlist=e88P-_075KE&cc_load_policy=0"
-          title="Thomas Abate — Demo Reel"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen>
-        </iframe>
-
-        <!-- Calque par-dessus l'iframe pour intercepter les clics et afficher le bouton play
-             role="button" + tabindex + aria-label = accessibilité clavier -->
-        <div class="reel-overlay" id="reelOverlay" role="button" tabindex="0" aria-label="Watch Demo Reel in fullscreen">
-
-          <!-- Miniature YouTube — visible tant que la vidéo n'a pas chargé
-               POUR CHANGER LA MINIATURE : remplacer l'ID YouTube dans l'URL src
-               Format : https://img.youtube.com/vi/ID_YOUTUBE/maxresdefault.jpg
-               ← MODIFIABLE -->
-          <img
-            class="reel-thumbnail"
-            id="reelThumbnail"
-            src="https://img.youtube.com/vi/e88P-_075KE/maxresdefault.jpg"
-            onerror="this.onerror=null;this.src='https://img.youtube.com/vi/e88P-_075KE/hqdefault.jpg';"
-            alt="Demo Reel thumbnail">
-
-          <!-- Bouton PLAY centré — toujours affiché, ouvre le modal plein écran au clic -->
-          <div class="reel-center-btn">
-            <!-- Fond flou derrière l'icône -->
-            <div class="reel-btn-backdrop"></div>
-
-            <!-- Icône PLAY -->
-            <svg class="reel-icon-play" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="40" cy="40" r="38" fill="rgba(0,0,0,0.72)"/>
-              <circle cx="40" cy="40" r="38" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-              <!-- Cercle animé qui se dessine au survol -->
-              <circle class="reel-play-ring" cx="40" cy="40" r="38" stroke="white" stroke-width="2" stroke-linecap="round"/>
-              <!-- Triangle play -->
-              <polygon points="32,22 32,58 59,40" fill="white"/>
-            </svg>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Ligne séparatrice horizontale entre les sections -->
-  <div class="divider"></div>
-
-  <!-- ════════════════════════════════════════════════════════════════════════
-       PROJETS EN VEDETTE — Grille des projets sélectionnés
-       - Le contenu (#featuredGrid) est injecté par renderFeatured() dans app.js
-       - Les projets affichés sont ceux avec homeFeatured: true dans data.js
-       POUR MODIFIER LES PROJETS AFFICHÉS : édite homeFeatured et homeFeaturedOrder dans data.js
-       ════════════════════════════════════════════════════════════════════════ -->
-  <section class="section-wrap">
-    <!-- Petit label au-dessus du titre ← MODIFIABLE -->
-    <div class="section-tag">Selected Works</div>
-
-    <!-- Titre de la section (le <span> est affiché en version atténuée) ← MODIFIABLE -->
-    <h2 class="section-heading">Last <span>Works</span></h2>
-
-    <!-- Grille injectée par JavaScript (app.js → renderFeatured) -->
-    <div class="featured-grid" id="featuredGrid">
-      <!-- Les cartes de projets sont créées dynamiquement par app.js -->
-    </div>
-
-    <!-- Bouton "View All Projects" → redirige vers works.html -->
-    <div style="margin-top:48px">
-      <a class="btn-outline" href="works.html">
-        View All Projects
-        <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
-          <path d="M1 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- ════════════════════════════════════════════════════════════════════════
-       EXTRAIT "ABOUT" — Paragraphe de présentation + lien vers about.html
-       ════════════════════════════════════════════════════════════════════════ -->
-  <section class="section-wrap">
-    <div class="section-tag">Who I Am</div><!-- ← MODIFIABLE -->
-    <h2 class="section-heading reveal">Designing with <span>intent</span></h2><!-- ← MODIFIABLE -->
-    <div style="max-width:680px">
-      <!-- Texte de présentation ← MODIFIABLE -->
-      <p class="reveal" style="font-size:17px;line-height:1.85;color:var(--muted);margin-bottom:32px">
-        I'm a <strong style="color:var(--text)">Game / Level Designer</strong> specialising in rapid prototyping and polished gameplay systems, from single-player experiences to live, systems-driven games. I bring a real technical foundation in <strong style="color:var(--text)">Unreal Engine 5</strong>: I prototype my own mechanics in Blueprints, which lets me quickly test an intention and iterate until the intended feel is right.
-      </p>
-      <a class="btn-outline reveal" href="about.html">
-        More About Me
-        <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
-          <path d="M1 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
-    </div>
-  </section>
-
-  <!-- ════════════════════════════════════════════════════════════════════════
-       SECTION CONTACT — Centré
-       ════════════════════════════════════════════════════════════════════════ -->
-  <section class="contact-section">
-    <div class="section-tag reveal">Let's Connect</div>
-    <h2 class="section-heading reveal">Get in touch</h2>
-    <div class="contact-btns">
-      <!-- Bouton Email ← MODIFIABLE : changer l'adresse dans href="mailto:..." -->
-      <a class="btn-outline reveal" href="mailto:thomasabatepro@gmail.com">
-        <svg width="18" height="14" viewBox="0 0 20 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="1" y="1" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/>
-          <path d="M1 4l9 6 9-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        Email
-      </a>
-      <!-- Bouton LinkedIn ← MODIFIABLE : changer le href -->
-      <a class="btn-outline reveal" href="https://www.linkedin.com/in/thomas-abate" target="_blank" rel="noopener">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-        </svg>
-        LinkedIn
-      </a>
-    </div>
-  </section>
-
-
-  <!-- ════════════════════════════════════════════════════════════════════════
-       SCRIPTS — Chargés à la fin du body pour ne pas bloquer le rendu HTML
-       data.js doit être chargé AVANT app.js car app.js utilise ses fonctions
-       ════════════════════════════════════════════════════════════════════════ -->
-  <button id="scrollTopBtn" aria-label="Scroll to top">
-    <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"></polyline></svg>
-  </button>
-
   <div id="scrollBar" class="scroll-bar"></div>
-  <script src="js/data.js?v=23"></script>
-  <script src="js/app.js?v=33"></script>
-  <script src="js/boids.js?v=4"></script>
+  <!-- data.js doit être chargé avant app.js, ui.js en dernier avant le script de la page -->
+  <script src="js/data.js?v=18"></script>
+  <script src="js/app.js?v=18"></script>
+  <script src="js/ui.js?v=18"></script>
+  <script src="js/home.js?v=18"></script>
 </body>
 </html>
