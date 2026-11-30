@@ -44,7 +44,7 @@ const ANALYSIS_FIGS = (function () {
 
     versus: b => fig(`<div class="gf-vs"><div>${lab(b.sides[0][0])}<b>${esc(b.sides[0][1])}</b></div><svg class="gf-ar gf-ar2" aria-hidden="true" viewBox="0 0 90 16"><path d="M3 8H87M9 2 2 8l7 6M81 2l7 6-7 6"/></svg><div>${lab(b.sides[1][0])}<b>${esc(b.sides[1][1])}</b></div></div>`),
 
-    shelf: b => fig(`<div class="gf-shelf">${b.areas.map((a, i) => `<div><span class="gf-pk" aria-hidden="true">${i === 0 ? '<i class="gf-vou"></i>' : i === 1 ? '<i class="gf-bo"></i><i class="gf-bo"></i>' : `<img src="${DIR}joker.png" alt=""><img src="${DIR}earth.png" alt="">`}</span><b>${esc(a[0])}</b>${a[1] ? `<p>${esc(a[1])}</p>` : ''}</div>`).join('')}</div>`, 'Three areas'),
+    shelf: b => fig(`<div class="gf-shelf">${b.areas.map((a, i) => `<div><span class="gf-pk" aria-hidden="true">${[['voucher'], ['pack-arcana', 'pack-celestial', 'pack-buffoon'], ['joker', 'earth']][i].map(n => `<img src="${DIR}${n}.png" alt="">`).join('')}</span><b>${esc(a[0])}</b>${a[1] ? `<p>${esc(a[1])}</p>` : ''}</div>`).join('')}</div>`, 'Three areas'),
 
     types: b => fig(`<div class="gf-types">${b.table.slice(1).map((r, i) => `<div><img src="${DIR}${['joker', 'fool', 'earth', 'familiar'][i]}.png" alt=""><h4>${esc(r[0])}</h4>${lab(b.targets[i])}<p>${esc(r[1])}</p><span class="gf-chip">${esc(r[2])}</span></div>`).join('')}</div>`, 'What each card changes'),
 

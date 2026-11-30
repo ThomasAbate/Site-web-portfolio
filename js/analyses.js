@@ -49,7 +49,7 @@ const ANALYSES = {
       { tab: 'Economy', title: ['The', 'economy'], blocks: [
         { p: 'The game rewards efficiency and saving.' },
         { fig: 'flow', out: [['Spending', 'to get stronger'], ['Saving', 'so money compounds']], cards: [
-          { title: 'Blind reward', text: '$3 (Small), $4 (Big), $5 (Boss).' },
+          { title: 'Blind reward', text: '$3 (Small), $4 (Big), $5 (Boss), $8 (final boss).' },
           { title: 'Remaining hands', text: '$1 per unplayed hand. Three hands left pay $3; zero pay nothing.' },
           { title: 'Interest', text: '$1 per $5 held, capped at $5.' },
         ] },
@@ -85,7 +85,7 @@ const ANALYSES = {
         { p: 'At Ante 8, the base score required goes from 100,000 on Green Stake to 200,000 on Purple Stake: ×2.' },
         { p: 'Within an Ante: Small Blind ×1 the base score, Big Blind ×1.5, most bosses ×2.' },
         { fig: 'curve', bars: 'Across Antes, on Purple Stake', data: [['Ante 5', 25000], ['Ante 6', 60000], ['Ante 7', 110000], ['Ante 8', 200000]] },
-        { p: 'The game has already been rebalanced: patch 1.0.1 softened the mid-game difficulty spike, which many players found too harsh.' },
+        { p: 'The game has already been rebalanced: on Purple Stake, patch 1.0.1 lowered the required scores of Antes 2 to 4, but raised them from Ante 6 onwards.' },
         { fig: 'stair', label: 'Added effect (cumulative)', stakes: [['White', '#F1EEE6', 'Base difficulty'], ['Red', '#F2635A', 'Small Blind gives no reward money'], ['Green', '#5FBF86', 'Required score scales faster each Ante'], ['Black', '#5A5868', 'Shop can have Eternal jokers'], ['Blue', '#5C9BF0', '−1 discard'], ['Purple', '#A77BE8', 'Required score scales even faster'], ['Orange', '#F29A4A', 'Shop can have Perishable jokers'], ['Gold', '#E8C35A', 'Shop can have Rental jokers']] },
         { fig: 'wall', sides: [['Required scores', 'accelerate'], ['Economy', 'has already degraded']] },
         { note: 'Analysis: the Purple Stake wall', text: 'Players often see Purple as the main difficulty step. Hypothesis: required scores accelerate while the economy has already degraded (Red removes the Small Blind reward, Blue removes a discard, the interest cap stays at $5). That gap is what creates the wall.' },
