@@ -63,6 +63,6 @@
       test: '[What you would observe in a playtest]',
     },
   };
-  ['splinter-cell', 'halo', 'dofus', 'balatro'].forEach(k => { ANALYSES[k] = { ...model }; });
-  ANALYSES['splinter-cell'].mine = { ...model.mine, project: 'splinter-cell-prototype' };
+  ['splinter-cell', 'halo', 'dofus', 'balatro'].forEach(k => { if (!ANALYSES[k]) ANALYSES[k] = { ...model }; });
+  if (ANALYSES['splinter-cell'].mine) ANALYSES['splinter-cell'].mine = { ...model.mine, project: 'splinter-cell-prototype' };
 })();

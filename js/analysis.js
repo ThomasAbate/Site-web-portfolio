@@ -21,7 +21,8 @@
   const TABS = [
     { name: 'In short', ok: a => a.question || has(a.short), html: a => head('In short', has(a.short) && a.short.length === 3 ? 'Three things to' : 'What to', 'remember')
       + (a.question ? `<p class="ga-q">${esc(a.question)}</p>` : '')
-      + `<div class="ga-g3">${(a.short || []).map((s, i) => `<div class="ga-k">${pad(['squ', 'cro', 'tri'][i % 3])}<h4>${esc(s.title)}</h4><p>${esc(s.text)}</p></div>`).join('')}</div>` },
+      + `<div class="ga-g3">${(a.short || []).map((s, i) => `<div class="ga-k">${pad(['squ', 'cro', 'tri'][i % 3])}<h4>${esc(s.title)}</h4><p>${esc(s.text)}</p></div>`).join('')}</div>`
+      + (has(a.terms) ? `<div class="ga-terms"><span class="lab">Terminology</span><dl>${a.terms.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl></div>` : '') },
     { name: 'Game Design', ok: a => has(a.loop), html: a => {
       const n = a.loop.length;
       return head('Game Design', 'The core', 'loop') + `<div class="ga-two"><div class="ga-loop"><svg class="ga-ring" aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49"/></svg>${a.loop.map((s, i) => {
@@ -46,14 +47,30 @@
         + `<div class="ga-g3">${block('What I would change', a.mine.change)}${block('How I would test it', a.mine.test)}</div>`;
     } },
   ];
+  /* Blocs des onglets libres (a.sections) */
+  const BLOCK = {
+    p: b => `<p class="ga-t">${esc(b.p)}</p>`,
+    h: b => `<h4 class="ga-st">${esc(b.h)}</h4>`,
+    note: b => `<div class="ga-note"><h4>${esc(b.note)}</h4><p>${esc(b.text)}</p></div>`,
+    cards: b => `<div class="ga-g3 n${b.cards.length}">${b.cards.map(c => `<div class="ga-k">${c.big ? `<span class="ga-big gt">${esc(c.big)}</span>` : ''}<h4>${esc(c.title)}</h4>${c.text ? `<p>${esc(c.text)}</p>` : ''}${(c.rows || []).map(r => `<div class="ga-row"><span class="lab">${esc(r[0])}</span><p>${esc(r[1])}</p></div>`).join('')}</div>`).join('')}</div>`,
+    table: b => `<div class="ga-tb" role="region" tabindex="0" aria-label="${esc(b.table[0][0])} table"><table><thead><tr>${b.table[0].map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${b.table.slice(1).map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`,
+    steps: b => `<ol class="ga-ol">${b.steps.map(s => `<li><h4>${esc(s[0])}</h4><p>${esc(s[1])}</p></li>`).join('')}</ol>`,
+    bars: b => { const m = Math.max(...b.data.map(d => d[1])); return `<div class="ga-bars"><span class="lab">${esc(b.bars)}</span>${b.data.map((d, i) => `<div><span>${esc(d[0])}</span><i style="--w:${d[1] / m * 100}%;--d:${i * 120}ms"></i><b>${d[1].toLocaleString('en-US')}</b></div>`).join('')}</div>`; },
+    stakes: b => `<div class="ga-stk">${b.stakes.map((s, i) => `<button type="button" data-stake="${i}" style="--c:${esc(s[1])}" aria-pressed="true"><i></i><b>${esc(s[0])}</b><span>${esc(s[2])}</span></button>`).join('')}</div>`,
+    rings: b => `<div class="ga-two"><div class="ga-rings">${b.rings.map((r, i) => `<button type="button" data-pick="ring" data-i="${i}" style="--s:${100 - i * 18}%;--d:${i * 110}ms"><span>${esc(r.name)}</span></button>`).join('')}</div><div class="ga-pan" data-pan="ring" aria-live="polite"></div></div>`,
+  };
+  const tabsOf = a => TABS.filter(t => t.ok(a)).concat((a.sections || []).map(s => ({ name: s.tab, html: () => head(esc(s.tab), esc(s.title[0]), esc(s.title[1])) + `<div class="ga-sec">${s.blocks.map(b => b.fig ? ANALYSIS_FIGS[b.fig](b) : BLOCK[Object.keys(b)[0]](b)).join('')}</div>` })));
+  const rings = a => (a.sections || []).flatMap(s => s.blocks).find(b => b.rings).rings;
+
   const PAN = {
+    ring: (a, i) => { const r = rings(a)[i]; return `<h4>${esc(r.name)}</h4>${block('Duration', r.duration)}${block('Content', r.content)}${block('Key decision', r.decision)}`; },
     loop: (a, i) => { const s = a.loop[i]; return `<span class="lab">Step ${i + 1} of ${a.loop.length}</span><h4>${esc(s.title)}</h4><p>${esc(s.text)}</p>${block('Feedback to the player', s.feedback)}`; },
     pin: (a, i) => { const p = (a.map.points || [])[i]; return p ? `<span class="lab">Point ${i + 1}</span><h4>${esc(p.title)}</h4><p>${esc(p.text)}</p>${block('Why it works', p.why)}${p.image ? `<img class="ga-shot" src="${esc(encodeURI(p.image))}" alt="${esc(p.title)}">` : ''}` : ''; },
     beat: (a, i) => { const b = a.beats[i]; return `<div><span class="lab">Beat ${i + 1} of ${a.beats.length}</span><h4>${esc(b.title)}</h4></div><p>${esc(b.text)}</p>`; },
   };
 
   const list = [];
-  let dlg, pop, cur = null, tabs = [], k = 0, seen = {}, timer = 0;
+  let dlg, pop, cur = null, tabs = [], k = 0, seen = {}, timer = 0, hold = 0;
   const $ = s => pop.querySelector(s);
 
   function build() {
@@ -82,13 +99,27 @@
       if (!b) return;
       if (b.dataset.tab) go(+b.dataset.tab);
       else if (b.dataset.pick) pick(b.dataset.pick, +b.dataset.i);
+      else if (b.dataset.stake) {
+        pop.querySelectorAll('[data-stake]').forEach(x => { x.setAttribute('aria-pressed', +x.dataset.stake <= +b.dataset.stake); });
+        pop.querySelectorAll('[data-eff]').forEach(x => { x.classList.toggle('on', +x.dataset.eff <= +b.dataset.stake); });
+      }
       else if (b.dataset.flip) {
         const on = b.getAttribute('aria-pressed') !== 'true';
         b.setAttribute('aria-pressed', on);
         $(`[data-lay="${b.dataset.flip}"]`).classList.toggle('off', !on);
       }
     });
+    /* Lecture continue : le sommaire suit le défilement */
+    $('.ga-bd').addEventListener('scroll', () => {
+      if (!cur || !cur.a.read || Date.now() < hold) return;
+      const bd = $('.ga-bd'), top = bd.scrollTop;
+      let n = 0;
+      pop.querySelectorAll('.ga-sect').forEach((s, i) => { if (s.offsetTop - 140 <= top) n = i; });
+      if (top + bd.clientHeight >= bd.scrollHeight - 4) n = tabs.length - 1;
+      if (n !== k) mark(n);
+    }, { passive: true });
     $('.ga-tabs').addEventListener('keydown', e => {
+      if (cur.a.read) return;
       const n = { ArrowRight: k + 1, ArrowLeft: k - 1, Home: 0, End: tabs.length - 1 }[e.key];
       if (n === undefined) return;
       e.preventDefault();
@@ -104,8 +135,33 @@
     pop.querySelectorAll(`[data-pick="${kind}"]`).forEach((b, n) => { b.classList.toggle('on', n === i); b.setAttribute('aria-pressed', n === i); });
   }
 
+  /* Lecture continue : allume la bonne ligne du sommaire */
+  function mark(n) {
+    k = n;
+    $('.ga-pill').style.transform = `translateX(${n * 100}%)`;
+    pop.querySelectorAll('[data-tab]').forEach((b, i) => { if (i === n) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    const bar = $('.ga-bar'), b = $(`[data-tab="${n}"]`);
+    if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2, behavior: calm() ? 'auto' : 'smooth' });
+  }
+
+  function read(n, first) {
+    const bd = $('.ga-bd');
+    if (first) {
+      const pane = document.createElement('div');
+      pane.className = typeof first === 'string' ? first : 'ga-late';
+      pane.innerHTML = tabs.map(t => `<section class="ga-sect">${t.html(cur.a, cur)}</section>`).join('');
+      bd.replaceChildren(pane);
+      bd.scrollTop = 0;
+    }
+    const y = n ? pop.querySelectorAll('.ga-sect')[n].offsetTop - 14 : 0;
+    hold = first ? 0 : Date.now() + 900;
+    bd.scrollTo({ top: y, behavior: first || calm() ? 'instant' : 'smooth' });
+    mark(n);
+  }
+
   /* Premier passage : le contenu se construit. Ensuite : simple glissement. */
   function go(n, first) {
+    if (cur.a.read) return read(n, first);
     if (n === k && !first) return;
     const cls = typeof first === 'string' ? first : seen[n] ? (n > k ? 'ga-r' : 'ga-l') : 'ga-new' + (first ? ' ga-late' : '');
     k = n; seen[n] = 1;
@@ -121,7 +177,7 @@
     pane.innerHTML = tabs[n].html(cur.a, cur);
     bd.replaceChildren(pane);
     bd.scrollTop = 0;
-    Object.keys(PAN).forEach(x => pick(x, 0));
+    Object.keys(PAN).forEach(x => pick(x, x === 'ring' ? pop.querySelectorAll('[data-pick="ring"]').length - 1 : 0));
   }
 
   /* La fenêtre part de la carte et y retourne */
@@ -145,13 +201,18 @@
   /* Remplit la fenêtre avec un jeu */
   function show(c) {
     cur = c; seen = {}; k = 0;
-    tabs = TABS.filter(t => t.ok(c.a));
+    tabs = tabsOf(c.a);
     $('.ga-hd .ga-cov').outerHTML = cover(c);
     $('#gaName').textContent = c.name;
-    const box = $('.ga-tabs');
+    const box = $('.ga-tabs'), bd = $('.ga-bd'), rd = !!c.a.read;
+    dlg.classList.toggle('wide', rd);
+    pop.classList.toggle('read', rd);
+    box.setAttribute('role', rd ? 'navigation' : 'tablist');
+    bd.setAttribute('role', rd ? 'region' : 'tabpanel');
+    if (rd) bd.setAttribute('aria-labelledby', 'gaName');
     box.style.setProperty('--n', tabs.length);
     box.querySelectorAll('button').forEach(b => b.remove());
-    box.insertAdjacentHTML('beforeend', tabs.map((t, i) => `<button type="button" role="tab" id="gaTab${i}" data-tab="${i}" aria-controls="gaPanel">${t.name}</button>`).join(''));
+    box.insertAdjacentHTML('beforeend', tabs.map((t, i) => `<button type="button" ${rd ? '' : 'role="tab" '}id="gaTab${i}" data-tab="${i}" aria-controls="gaPanel">${t.name}</button>`).join(''));
     dlg.querySelectorAll('.ga-nav').forEach(b => {
       const o = near(+b.dataset.nav);
       b.hidden = list.length < 2;
@@ -169,7 +230,7 @@
     show(near(n));
     const i = Math.max(0, tabs.findIndex(t => t.name === name));
     go(i, n > 0 ? 'ga-r' : 'ga-l');
-    $(`[data-tab="${i}"]`).scrollIntoView({ block: 'nearest', inline: 'center' });
+    if (!cur.a.read) $(`[data-tab="${i}"]`).scrollIntoView({ block: 'nearest', inline: 'center' });
     const hd = $('.ga-hd');
     hd.classList.remove('ga-swap'); void hd.offsetWidth; hd.classList.add('ga-swap');
   }
@@ -186,7 +247,12 @@
   function init() {
     cards.forEach(card => {
       const a = ANALYSES[card.dataset.game];
-      if (!a || !a.ready || !TABS.some(t => t.ok(a))) return;
+      /* Pas encore d'analyse : la carte le dit, sans être cliquable */
+      if (!a || !a.ready || !TABS.some(t => t.ok(a))) {
+        card.classList.add('wip');
+        card.querySelector('.im').insertAdjacentHTML('beforeend', '<div class="ga-cue"><b>Work in progress</b></div>');
+        return;
+      }
       const h = card.querySelector('h3'), c = { a, card, name: h.textContent, imgs: [...card.querySelectorAll('.im img')].map(i => i.getAttribute('src')) };
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'ga-open';
@@ -194,7 +260,7 @@
       b.setAttribute('aria-haspopup', 'dialog');
       b.addEventListener('click', () => open(c));
       /* Au survol : l'image annonce l'analyse et ce qu'elle contient */
-      const parts = TABS.slice(1, 4).filter(t => t.ok(a)).map(t => `<span>${t.name}</span>`).join('');
+      const parts = (a.sections ? tabsOf(a).slice(1, 4) : TABS.slice(1, 4).filter(t => t.ok(a))).map(t => `<span>${t.name}</span>`).join('');
       card.querySelector('.im').insertAdjacentHTML('beforeend', `<div class="ga-cue" aria-hidden="true"><b>View analysis <i>→</i></b><small>${parts}</small></div>`);
       card.parentElement.classList.add('ga-some');
       card.classList.add('has');

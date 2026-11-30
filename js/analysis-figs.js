@@ -1,0 +1,72 @@
+/* ============================================================
+   analysis-figs.js : schémas des analyses (fenêtre de la page About)
+   Utilisés par un bloc de js/analyses.js qui porte fig: 'nom'.
+   Images : picture/balatro/    Style : css/analysis-figs.css
+   ============================================================ */
+const ANALYSIS_FIGS = (function () {
+  const { esc } = UI;
+  const DIR = 'picture/balatro/';
+  const lab = t => `<span class="lab">${esc(t)}</span>`;
+  const fig = (html, title) => `<div class="gf-fig">${title ? lab(title) : ''}${html}</div>`;
+  const arrow = '<svg class="gf-ar" aria-hidden="true" viewBox="0 0 40 16"><path d="M1 8H36M30 2l7 6-7 6"/></svg>';
+
+  /* ── Scènes du bento : x, y et largeur sur un cadre de 320 × 180 ── */
+  const ROUND = ['small', 'big', 'hook', 'ox', 'wall', 'psychic', 'plant', 'serpent', 'fish', 'tooth', 'heart', 'coin'];
+  const pic = (n, x, y, w, a, c) => `<span class="gf-as ${ROUND.includes(n) ? 'gf-round' : n.startsWith('stake-') ? 'gf-px' : 'gf-card'} ${c || ''}" style="left:${(x / 3.2).toFixed(2)}%;top:${(y / 1.8).toFixed(2)}%;width:${(w / 3.2).toFixed(2)}%;--a:${a || 0}deg"><img src="${DIR}${n}.png" alt=""></span>`;
+  const lines = s => `<svg class="gf-ln" viewBox="0 0 320 180" aria-hidden="true">${s}</svg>`;
+  const step = x => `<path d="M${x} 86h14m-5-5l5 5-5 5"/>`;
+  const SCENES = {
+    core: () => ['4s', '10h', 'jh', 'qh', 'kh', 'ah', '7c', '9d'].map((n, i) => {
+      const up = i > 0 && i < 6;
+      return pic(n, 28 + i * 38, (up ? 78 : 112) + Math.abs(i - 3.5) * 2.6, 62, Math.round((i - 3.5) * 4.5), up ? 'gf-up' : 'gf-dim');
+    }).join(''),
+    secondary: () => lines(`<g stroke="#B9C8FF">${step(66)}${step(150)}${step(219)}<path d="M282 140q0 28-34 28H70q-38 0-38-40m-7 9l7-10 7 10"/></g>`)
+      + pic('small', 32, 86, 58) + ['qh', 'kh', 'ah'].map((n, i) => pic(n, 100 + i * 16, 88 + Math.abs(i - 1) * 3, 40, (i - 1) * 12)).join('')
+      + pic('coin', 184, 98, 30) + pic('coin', 200, 86, 30) + pic('coin', 188, 70, 30) + pic('earth', 256, 88, 42, -10) + pic('fool', 278, 86, 42) + pic('joker', 298, 90, 44, 10),
+    ante: () => lines('<path stroke="#F2A0B4" stroke-dasharray="2 8" d="M50 96H250"/>') + pic('small', 48, 96, 74) + pic('big', 146, 96, 88) + pic('wall', 260, 96, 112),
+    run: () => lines('<path stroke="#E9A23B" d="M24 152A136 124 0 0 1 296 152"/>')
+      + ['hook', 'fish', 'tooth', 'plant', 'serpent', 'ox', 'psychic', 'heart'].map((n, i) => { const t = Math.PI + i * Math.PI / 7; return pic(n, 160 + 136 * Math.cos(t), 152 + 124 * Math.sin(t), n === 'heart' ? 56 : 44); }).join('')
+      + ['joker', 'jester', 'mime', 'gros', 'king'].map((n, i) => pic(n, 98 + i * 31, 132 + Math.abs(i - 2) * 3, 48, (i - 2) * 7)).join(''),
+    meta: () => pic('locked', 52, 90, 82) + ['white', 'red', 'green', 'black', 'blue', 'purple', 'orange', 'gold'].map((n, i) => pic('stake-' + n, 160, 134 - i * 13, 62)).join('')
+      + ['joker', 'blue', 'earth', 'king'].map((n, i) => pic(n, 240 + i % 2 * 52, 48 + (i >> 1) * 78, 48)).join(''),
+  };
+
+  return {
+    /* Une carte illustrée par boucle, de la plus courte à la plus longue */
+    bento: b => `<div class="gf-bento">${b.rings.slice().reverse().map((r, i) => `<div class="gf-b gf-b${i}"><div class="gf-sc" aria-hidden="true">${SCENES[r.scene] ? SCENES[r.scene]() : ''}</div><div class="gf-bt"><div class="gf-bh"><h4>${esc(r.name)}</h4><span class="gf-chip">${esc(r.duration)}</span></div><p>${esc(r.content)}</p><p class="gf-kd">${esc(r.decision)}</p></div></div>`).join('')}</div>`,
+
+    /* D'où vient l'argent, où il part, puis l'escalier des intérêts */
+    flow: b => {
+      const d = 'M40 130' + [1, 2, 3, 4, 5].map(k => `H${40 + k * 50}V${130 - k * 20}`).join('') + 'H380';
+      return fig(`<div class="gf-flow"><div class="gf-col">${b.cards.map((c, i) => `<div class="gf-n${i === 2 ? ' gf-save' : ''}"><h4>${esc(c.title)}</h4><p>${esc(c.text)}</p></div>`).join('')}</div>${arrow}<div class="gf-pot"><img src="${DIR}coin.png" alt="">${lab('Money')}</div>${arrow}<div class="gf-col">${b.out.map((o, i) => `<div class="gf-n ${i ? 'gf-save' : 'gf-spend'}"><h4>${esc(o[0])}</h4><p>${esc(o[1])}</p></div>`).join('')}</div></div>`)
+        + fig(`<svg class="gf-ch gf-int" viewBox="0 0 400 168" role="img" aria-label="Interest by money held, capped at $5"><path class="gf-gr" d="M40 130H390M40 110H390M40 90H390M40 70H390M40 50H390M40 30H390"/><path class="gf-st" d="${d}"/><text x="0" y="134">$0</text><text x="0" y="34">$5</text><text class="gf-hi" x="390" y="20" text-anchor="end">capped at $5</text>${[0, 1, 2, 3, 4, 5, 6].map(k => `<text x="${40 + k * 50}" y="152" text-anchor="middle">$${k * 5}</text>`).join('')}</svg>`, 'Interest per money held');
+    },
+
+    versus: b => fig(`<div class="gf-vs"><div>${lab(b.sides[0][0])}<b>${esc(b.sides[0][1])}</b></div><svg class="gf-ar gf-ar2" aria-hidden="true" viewBox="0 0 90 16"><path d="M3 8H87M9 2 2 8l7 6M81 2l7 6-7 6"/></svg><div>${lab(b.sides[1][0])}<b>${esc(b.sides[1][1])}</b></div></div>`),
+
+    shelf: b => fig(`<div class="gf-shelf">${b.areas.map((a, i) => `<div><span class="gf-pk" aria-hidden="true">${i === 0 ? '<i class="gf-vou"></i>' : i === 1 ? '<i class="gf-bo"></i><i class="gf-bo"></i>' : `<img src="${DIR}joker.png" alt=""><img src="${DIR}earth.png" alt="">`}</span><b>${esc(a[0])}</b>${a[1] ? `<p>${esc(a[1])}</p>` : ''}</div>`).join('')}</div>`, 'Three areas'),
+
+    types: b => fig(`<div class="gf-types">${b.table.slice(1).map((r, i) => `<div><img src="${DIR}${['joker', 'fool', 'earth', 'familiar'][i]}.png" alt=""><h4>${esc(r[0])}</h4>${lab(b.targets[i])}<p>${esc(r[1])}</p><span class="gf-chip">${esc(r[2])}</span></div>`).join('')}</div>`, 'What each card changes'),
+
+    ante: b => fig(`<div class="gf-ante"><div><img src="${DIR}small.png" alt=""><b>Small Blind</b><span>×1</span></div><i></i><div><img src="${DIR}big.png" alt=""><b>Big Blind</b><span>×1.5</span></div><i></i><div><img src="${DIR}wall.png" alt=""><b>Boss</b><span>×2</span></div><svg aria-hidden="true" viewBox="0 0 800 90" preserveAspectRatio="none"><path d="M60 88C120 -20 640 -20 730 70"/></svg><em>revealed at the start of the Ante</em></div>
+      <div class="gf-two">${b.cards.map((c, i) => `<div class="gf-way${i ? ' gf-skip' : ''}"><h4>${esc(c.title)}</h4>${c.rows.map(r => `<div class="ga-row">${lab(r[0])}<p>${esc(r[1])}</p></div>`).join('')}</div>`).join('')}</div>`),
+
+    curve: b => {
+      const X = b.data.map((_, i) => 70 + i * 690 / (b.data.length - 1)), Y = b.data.map(d => 230 - d[1] / 1000);
+      const p = `M${X[0]} ${Y[0]}` + X.slice(1).map((x, i) => `C${X[i] + 115} ${Y[i]} ${x - 115} ${Y[i + 1]} ${x} ${Y[i + 1]}`).join('');
+      return fig(`<svg class="gf-ch" viewBox="0 0 830 275" role="img" aria-label="${esc(b.data.map(d => d[0] + ': ' + d[1].toLocaleString('en-US')).join(', '))}"><defs><linearGradient id="gfG" x1="0" x2="1"><stop stop-color="#D07EE0"/><stop offset="1" stop-color="#7E9BFF"/></linearGradient></defs><path class="gf-gr" d="M30 230H810M30 130H810M30 30H810"/><path d="${p}V230H70Z" fill="rgba(150,110,255,.14)"/><path d="${p}" fill="none" stroke="url(#gfG)" stroke-width="4"/>${b.data.map((d, i) => `<circle cx="${X[i]}" cy="${Y[i]}" r="7" fill="#FFFBED"/><text class="gf-v" x="${X[i]}" y="${Y[i] - 18}" text-anchor="middle">${d[1].toLocaleString('en-US')}</text><text x="${X[i]}" y="262" text-anchor="middle">${esc(d[0])}</text>`).join('')}</svg>`, b.bars);
+    },
+
+    /* Escalier : un clic montre les effets cumulés jusqu'à ce niveau */
+    stair: b => fig(`<div class="gf-stair">${b.stakes.map((s, i) => `<button type="button" data-stake="${i}" aria-pressed="${i <= 5}" style="--c:${esc(s[1])};--i:${i}"><img src="${DIR}stake-${esc(s[0].toLowerCase())}.png" alt=""><b>${esc(s[0])}</b></button>`).join('')}</div><div class="gf-eff">${b.stakes.map((s, i) => `<div data-eff="${i}" class="${i <= 5 ? 'on' : ''}"><img src="${DIR}stake-${esc(s[0].toLowerCase())}.png" alt=""><b>${esc(s[0])}</b><span>${esc(s[2])}</span></div>`).join('')}</div>`, b.label),
+
+    wall: b => fig(`<div class="gf-vs gf-wall"><div>${lab(b.sides[0][0])}<b>${esc(b.sides[0][1])} ↗</b></div><div class="gf-brick"><b>The wall</b></div><div>${lab(b.sides[1][0])}<b>${esc(b.sides[1][1])} ↘</b></div></div>`),
+
+    /* Surfaces proportionnelles aux nombres */
+    bubbles: b => { const v = b.cards.map(c => +c.big.replace(/\D/g, '')), m = Math.max(...v); return fig(`<div class="gf-bub">${b.cards.map((c, i) => `<div><span style="--s:${Math.round(170 * Math.sqrt(v[i] / m))}px;--c:${['#7E9BFF', '#FF8A9B', '#B58BF0', '#7FD3A0'][i % 4]}"></span><b>${esc(c.big)}</b><h4>${esc(c.title)}</h4><p>${esc(c.text)}</p></div>`).join('')}</div>`, 'Four counters, at the same scale'); },
+
+    link: b => fig(`<div class="gf-onb"><svg viewBox="0 0 500 70" preserveAspectRatio="none" aria-hidden="true"><path d="M250 68C260 0 440 0 450 68"/></svg><em>${esc(b.label)}</em>${b.items.map((t, i) => `<div class="${b.hot.includes(i) ? 'gf-hot' : ''}"><i>${i + 1}</i><span>${esc(t)}</span></div>`).join('')}</div>`),
+
+    credit: b => `<p class="gf-cr">${esc(b.text)}</p>`,
+  };
+})();
