@@ -8,7 +8,7 @@
    2. remplace tous les textes entre [crochets]
    3. mets ready: true
 
-   Clés des jeux : 'splinter-cell', 'halo-1', 'halo-2', 'dofus', 'balatro'
+   Clés des jeux : 'splinter-cell', 'halo', 'dofus', 'balatro'
    Une partie absente (loop, map, beats, mine...) retire simplement son onglet.
 
    Aperçu avec de faux textes, sur ton PC seulement :

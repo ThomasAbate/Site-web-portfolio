@@ -15,6 +15,8 @@
   /* Un dessin <svg> écrit dans analyses.js, ou le chemin d'une image */
   const art = s => !s ? '' : s.trim().startsWith('<svg') ? s : `<img src="${esc(encodeURI(s))}" alt="">`;
 
+  const cover = c => `<span class="ga-cov${c.imgs.length > 1 ? ' duo' : ''}">${c.imgs.map(s => `<img src="${esc(s)}" alt="">`).join('')}</span>`;
+
   /* ── Onglets : seuls ceux qui ont du contenu existent ───── */
   const TABS = [
     { name: 'In short', ok: a => a.question || has(a.short), html: a => head('In short', has(a.short) && a.short.length === 3 ? 'Three things to' : 'What to', 'remember')
@@ -40,7 +42,7 @@
     { name: 'What I made of it', ok: a => a.mine, html: (a, c) => {
       const p = a.mine.project && getProjectById(a.mine.project);
       return head('What I made of it', 'From analysis to', p ? 'prototype' : 'design')
-        + `<div class="ga-bri${p ? '' : ' one'}"><div class="ga-p"><img src="${esc(c.img)}" alt=""><div><span class="lab">What I studied</span><h4>${esc(a.mine.studied)}</h4></div></div>${p ? `<span class="ga-ar" aria-hidden="true">→</span><div class="ga-p"><img src="${esc(light(p.mainImageSlug))}" data-full="${esc(encodeURI(p.mainImageSlug))}" alt=""><div><span class="lab">What I built</span><h4>${esc(p.name)}</h4><p>${esc(p.shortDesc)}</p><a class="btn" href="project.html?id=${esc(p.id)}">View project <span class="ar" aria-hidden="true">→</span></a></div></div>` : ''}</div>`
+        + `<div class="ga-bri${p ? '' : ' one'}"><div class="ga-p">${cover(c)}<div><span class="lab">What I studied</span><h4>${esc(a.mine.studied)}</h4></div></div>${p ? `<span class="ga-ar" aria-hidden="true">→</span><div class="ga-p"><img src="${esc(light(p.mainImageSlug))}" data-full="${esc(encodeURI(p.mainImageSlug))}" alt=""><div><span class="lab">What I built</span><h4>${esc(p.name)}</h4><p>${esc(p.shortDesc)}</p><a class="btn" href="project.html?id=${esc(p.id)}">View project <span class="ar" aria-hidden="true">→</span></a></div></div>` : ''}</div>`
         + `<div class="ga-g3">${block('What I would change', a.mine.change)}${block('How I would test it', a.mine.test)}</div>`;
     } },
   ];
@@ -50,6 +52,7 @@
     beat: (a, i) => { const b = a.beats[i]; return `<div><span class="lab">Beat ${i + 1} of ${a.beats.length}</span><h4>${esc(b.title)}</h4></div><p>${esc(b.text)}</p>`; },
   };
 
+  const list = [];
   let dlg, pop, cur = null, tabs = [], k = 0, seen = {}, timer = 0;
   const $ = s => pop.querySelector(s);
 
@@ -57,15 +60,23 @@
     dlg = document.createElement('dialog');
     dlg.className = 'ga';
     dlg.setAttribute('aria-labelledby', 'gaName');
-    dlg.innerHTML = `<div class="ga-pop"><div class="ga-hd"><img alt=""><div><span class="lab">Game analysis</span><h2 id="gaName"></h2></div></div><button type="button" class="arw ga-x" aria-label="Close" autofocus>✕</button>
-      <div class="ga-bar"><div class="ga-tabs" role="tablist" aria-label="Analysis"><span class="ga-pill" aria-hidden="true"></span></div></div><div class="ga-bd" id="gaPanel" role="tabpanel" tabindex="0"><div></div></div></div>`;
+    dlg.innerHTML = `<div class="ga-pop"><div class="ga-hd"><span class="ga-cov"></span><div><span class="lab">Game analysis</span><h2 id="gaName"></h2></div></div><button type="button" class="arw ga-x" aria-label="Close" autofocus>✕</button>
+      <div class="ga-bar"><div class="ga-tabs" role="tablist" aria-label="Analysis"><span class="ga-pill" aria-hidden="true"></span></div></div><div class="ga-bd" id="gaPanel" role="tabpanel" tabindex="0"><div></div></div></div><button type="button" class="arw ga-nav prev" data-nav="-1"><span aria-hidden="true">←</span></button><button type="button" class="arw ga-nav next" data-nav="1"><span aria-hidden="true">→</span></button>`;
     document.body.appendChild(dlg);
     pop = dlg.firstElementChild;
     $('.ga-x').addEventListener('click', close);
+    dlg.querySelectorAll('.ga-nav').forEach(b => b.addEventListener('click', () => other(+b.dataset.nav)));
+    /* Flèches du clavier : jeu précédent / suivant (dans les onglets, elles changent d'onglet) */
+    dlg.addEventListener('keydown', e => {
+      const n = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      if (!n || e.target.closest('.ga-tabs') || e.altKey || e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      other(n);
+    });
     dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
     dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
     /* Échap reste animé même si le navigateur force la fermeture */
-    dlg.addEventListener('close', () => { clearTimeout(timer); dlg.classList.remove('out'); document.documentElement.style.overflow = ''; $('.ga-bd > div').innerHTML = ''; cur = null; });
+    dlg.addEventListener('close', () => { clearTimeout(timer); dlg.classList.remove('out'); document.documentElement.style.overflow = ''; cur.card.querySelector('.ga-open').focus({ preventScroll: true }); $('.ga-bd > div').innerHTML = ''; cur = null; });
     pop.addEventListener('click', e => {
       const b = e.target.closest('button');
       if (!b) return;
@@ -96,7 +107,7 @@
   /* Premier passage : le contenu se construit. Ensuite : simple glissement. */
   function go(n, first) {
     if (n === k && !first) return;
-    const cls = seen[n] ? (n > k ? 'ga-r' : 'ga-l') : 'ga-new' + (first ? ' ga-late' : '');
+    const cls = typeof first === 'string' ? first : seen[n] ? (n > k ? 'ga-r' : 'ga-l') : 'ga-new' + (first ? ' ga-late' : '');
     k = n; seen[n] = 1;
     $('.ga-pill').style.transform = `translateX(${n * 100}%)`;
     pop.querySelectorAll('[data-tab]').forEach((b, i) => {
@@ -124,18 +135,43 @@
   function open(c) {
     if (!dlg) build();
     if (dlg.open) return;
+    show(c);
+    document.documentElement.style.overflow = 'hidden';
+    dlg.showModal();
+    from(c.card);
+    go(0, true);
+  }
+
+  /* Remplit la fenêtre avec un jeu */
+  function show(c) {
     cur = c; seen = {}; k = 0;
     tabs = TABS.filter(t => t.ok(c.a));
-    $('.ga-hd img').src = c.img;
+    $('.ga-hd .ga-cov').outerHTML = cover(c);
     $('#gaName').textContent = c.name;
     const box = $('.ga-tabs');
     box.style.setProperty('--n', tabs.length);
     box.querySelectorAll('button').forEach(b => b.remove());
     box.insertAdjacentHTML('beforeend', tabs.map((t, i) => `<button type="button" role="tab" id="gaTab${i}" data-tab="${i}" aria-controls="gaPanel">${t.name}</button>`).join(''));
-    document.documentElement.style.overflow = 'hidden';
-    dlg.showModal();
-    from(c.card);
-    go(0, true);
+    dlg.querySelectorAll('.ga-nav').forEach(b => {
+      const o = near(+b.dataset.nav);
+      b.hidden = list.length < 2;
+      b.dataset.name = o.name;
+      b.setAttribute('aria-label', (b.dataset.nav > 0 ? 'Next' : 'Previous') + ' analysis: ' + o.name);
+    });
+  }
+
+  const near = n => list[(list.indexOf(cur) + n + list.length) % list.length];
+
+  /* Jeu voisin : on reste sur le même onglet pour comparer */
+  function other(n) {
+    if (list.length < 2 || dlg.classList.contains('out')) return;
+    const name = tabs[k].name;
+    show(near(n));
+    const i = Math.max(0, tabs.findIndex(t => t.name === name));
+    go(i, n > 0 ? 'ga-r' : 'ga-l');
+    $(`[data-tab="${i}"]`).scrollIntoView({ block: 'nearest', inline: 'center' });
+    const hd = $('.ga-hd');
+    hd.classList.remove('ga-swap'); void hd.offsetWidth; hd.classList.add('ga-swap');
   }
 
   function close() {
@@ -151,7 +187,7 @@
     cards.forEach(card => {
       const a = ANALYSES[card.dataset.game];
       if (!a || !a.ready || !TABS.some(t => t.ok(a))) return;
-      const h = card.querySelector('h3'), c = { a, card, name: h.textContent, img: card.querySelector('img').getAttribute('src') };
+      const h = card.querySelector('h3'), c = { a, card, name: h.textContent, imgs: [...card.querySelectorAll('.im img')].map(i => i.getAttribute('src')) };
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'ga-open';
       b.setAttribute('aria-label', 'Open the analysis of ' + c.name);
@@ -162,6 +198,7 @@
       card.querySelector('.im').insertAdjacentHTML('beforeend', `<div class="ga-cue" aria-hidden="true"><b>View analysis <i>→</i></b><small>${parts}</small></div>`);
       card.parentElement.classList.add('ga-some');
       card.classList.add('has');
+      list.push(c);
       card.appendChild(b);
     });
   }

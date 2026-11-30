@@ -19,7 +19,7 @@ document.addEventListener('error', e => {
 /* Copier l'adresse. Le message n'apparaît que si la copie a vraiment réussi. */
 document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
-  catch { b.textContent = b.dataset.copy; return; }
+  catch { b.textContent = 'Copy failed'; }
   setTimeout(() => { b.textContent = 'Copy email'; }, 1800);
 }));
 
