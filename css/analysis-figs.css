@@ -106,3 +106,25 @@
   .gf-bub { gap: 22px 8px; } .gf-bub b { font-size: 32px; }
 }
 @media (max-width: 380px) { .gf-ante img { width: 48px; } .gf-ante div:nth-of-type(2) img { width: 54px; } .gf-ante div:nth-of-type(3) img { width: 66px; } }
+
+/* Plafond des intérêts et vouchers */
+.gf-caps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .gf-caps > div { display: flex; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 18px; background: rgba(127, 211, 160, calc(.05 + var(--n) * .05)); border: 1px solid rgba(127, 211, 160, calc(.25 + var(--n) * .25)); } .gf-caps img { height: 60px; width: auto; flex: none; } .gf-caps .gf-c { height: 42px; border-radius: 50%; clip-path: circle(47%); } .gf-caps span { display: flex; flex-direction: column; } .gf-caps div > span b { font: 300 28px/1.15 Outfit, sans-serif; color: #7FD3A0; } .gf-caps em { font: 400 13px/1.35 Inter, sans-serif; color: rgba(var(--tx), .78); }
+@media (max-width: 760px) { .gf-caps { grid-template-columns: minmax(0, 1fr); } }
+
+/* Stakes : les niveaux non choisis s'éteignent, le niveau choisi ressort */
+.au .gf-stair [aria-pressed="false"] { background: #0D0B12; border-top-color: color-mix(in srgb, var(--c) 30%, #0D0B12); } .gf-stair button img, .gf-stair button b { transition: filter .3s ease, opacity .3s ease, transform .35s cubic-bezier(.2, .8, .2, 1); } .gf-stair [aria-pressed="false"] img { filter: grayscale(.6) brightness(.38); } .gf-stair [aria-pressed="false"] b { opacity: .42; }
+.au .gf-stair .cur { background: color-mix(in srgb, var(--c) 58%, #14101C); box-shadow: 0 0 26px -4px color-mix(in srgb, var(--c) 70%, transparent); } .gf-stair .cur img { transform: scale(1.14); } .gf-stair .cur b { font-weight: 600; }
+.gf-eff > div:not(.on) { opacity: .28; } .gf-eff > div:not(.on) img { filter: grayscale(.6) brightness(.6); }
+
+/* Au survol : la même réaction que dans Game loops */
+.gf-pk, .gf-types img, .gf-ante > div > img, .gf-pot img, .gf-caps img, .gf-eff img, .gf-bub span, .gf-onb i, .gf-brick, .gf-vs > div:not(.gf-brick) > b, .gf-dot { transition: transform .35s cubic-bezier(.2, .8, .2, 1), filter .35s ease; }
+.gf-dot { transform-box: fill-box; transform-origin: center; }
+.gf-n, .gf-way, .gf-caps > div, .read .ga-k, .read .ga-note, .read .ga-ol li, .read .ga-terms dl > div { transition: transform .35s cubic-bezier(.2, .8, .2, 1), filter .35s ease; }
+@media (hover: hover) {
+  .gf-shelf > div:hover .gf-pk, .gf-types > div:hover img, .gf-ante > div:hover > img, .gf-pot:hover img, .gf-caps > div:hover img, .gf-onb > div:hover i, .gf-stair button:hover img { transform: translateY(-3px) scale(1.14); filter: brightness(1.08); }
+  .gf-types > div:hover img { filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .45)) brightness(1.08); }
+  .gf-stair [aria-pressed="false"]:hover img { filter: grayscale(.3) brightness(.7); } .gf-stair [aria-pressed="false"]:hover b { opacity: .8; }
+  .gf-eff > div:hover img { transform: scale(1.14); } .gf-bub > div:hover span { transform: scale(1.06); filter: brightness(1.2); } .gf-brick:hover { transform: scale(1.06); filter: brightness(1.1); } .gf-vs > div:not(.gf-brick):hover > b { transform: scale(1.06); } .gf-pt:hover .gf-dot { transform: scale(1.5); }
+  .gf-n:hover, .gf-way:hover, .gf-caps > div:hover, .read .ga-k:hover { transform: scale(1.02); filter: brightness(1.15); } .read .ga-note:hover { transform: scale(1.01); filter: brightness(1.08); } .read .ga-ol li:hover, .read .ga-terms dl > div:hover { transform: translateX(4px); filter: brightness(1.15); }
+}
+@media (prefers-reduced-motion: reduce) { .read .gf-fig *:hover, .read .gf-fig *:hover > *, .read .ga-k:hover, .read .ga-note:hover, .read .ga-ol li:hover, .read .ga-terms dl > div:hover { transform: none !important; } }

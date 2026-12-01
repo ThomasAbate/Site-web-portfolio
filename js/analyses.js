@@ -48,10 +48,10 @@ const ANALYSES = {
       ] },
       { tab: 'Economy', title: ['The', 'economy'], blocks: [
         { p: 'The game rewards efficiency and saving.' },
-        { fig: 'flow', out: [['Spending', 'to get stronger'], ['Saving', 'so money compounds']], cards: [
+        { fig: 'flow', caps: [['Base cap', '$5', '$25 held'], ['Seed Money', '$10', '$50 held'], ['Money Tree', '$20', '$100 held']], out: [['Spending', 'to get stronger'], ['Saving', 'so money compounds']], cards: [
           { title: 'Blind reward', text: '$3 (Small), $4 (Big), $5 (Boss), $8 (final boss).' },
           { title: 'Remaining hands', text: '$1 per unplayed hand. Three hands left pay $3; zero pay nothing.' },
-          { title: 'Interest', text: '$1 per $5 held, capped at $5.' },
+          { title: 'Interest', text: '$1 per $5 held, capped at $5. Two vouchers raise the cap: Seed Money and Money Tree.' },
         ] },
         { p: 'The player constantly trades off spending to get stronger against saving so money compounds.' },
         { fig: 'versus', sides: [['Base rule', 'Finish fast'], ['Joker economy', 'Play more hands']] },
@@ -88,7 +88,7 @@ const ANALYSES = {
         { p: 'The game has already been rebalanced: on Purple Stake, patch 1.0.1 lowered the required scores of Antes 2 to 4, but raised them from Ante 6 onwards.' },
         { fig: 'stair', label: 'Added effect (cumulative)', stakes: [['White', '#F1EEE6', 'Base difficulty'], ['Red', '#F2635A', 'Small Blind gives no reward money'], ['Green', '#5FBF86', 'Required score scales faster each Ante'], ['Black', '#5A5868', 'Shop can have Eternal jokers'], ['Blue', '#5C9BF0', '−1 discard'], ['Purple', '#A77BE8', 'Required score scales even faster'], ['Orange', '#F29A4A', 'Shop can have Perishable jokers'], ['Gold', '#E8C35A', 'Shop can have Rental jokers']] },
         { fig: 'wall', sides: [['Required scores', 'accelerate'], ['Economy', 'has already degraded']] },
-        { note: 'Analysis: the Purple Stake wall', text: 'Players often see Purple as the main difficulty step. Hypothesis: required scores accelerate while the economy has already degraded (Red removes the Small Blind reward, Blue removes a discard, the interest cap stays at $5). That gap is what creates the wall.' },
+        { note: 'Analysis: the Purple Stake wall', text: 'Players often see Purple as the main difficulty step. Hypothesis: required scores accelerate while the economy has already degraded (Red removes the Small Blind reward, Blue removes a discard, the base interest cap stays at $5). That gap is what creates the wall.' },
       ] },
       { tab: 'Meta', title: ['Meta-progression and', '100%'], blocks: [
         { p: 'Meta-progression is designed to last hundreds of hours: joker stickers alone account for 1,200 completions. Total progress combines four counters:' },

@@ -6,7 +6,7 @@
 const ANALYSIS_FIGS = (function () {
   const { esc } = UI;
   /* Change ce numéro quand tu remplaces une image */
-  const V = '?v=3';
+  const V = '?v=4';
   const DIR = 'picture/balatro/';
   const lab = t => `<span class="lab">${esc(t)}</span>`;
   const fig = (html, title) => `<div class="gf-fig">${title ? lab(title) : ''}${html}</div>`;
@@ -54,14 +54,14 @@ const ANALYSIS_FIGS = (function () {
     flow: b => {
       const d = 'M40 130' + [1, 2, 3, 4, 5].map(k => `H${40 + k * 50}V${130 - k * 20}`).join('') + 'H380';
       return fig(`<div class="gf-flow"><div class="gf-col">${b.cards.map((c, i) => `<div class="gf-n${i === 2 ? ' gf-save' : ''}"><h4>${esc(c.title)}</h4><p>${esc(c.text)}</p></div>`).join('')}</div>${arrow}<div class="gf-pot"><img src="${DIR}coin.png${V}" alt="">${lab('Money')}</div>${arrow}<div class="gf-col">${b.out.map((o, i) => `<div class="gf-n ${i ? 'gf-save' : 'gf-spend'}"><h4>${esc(o[0])}</h4><p>${esc(o[1])}</p></div>`).join('')}</div></div>`)
-        + fig(`<svg class="gf-ch gf-int" viewBox="0 0 400 168" role="img" aria-label="Interest by money held, capped at $5"><path class="gf-gr" d="M40 130H390M40 110H390M40 90H390M40 70H390M40 50H390M40 30H390"/><path class="gf-st" d="${d}"/><text x="0" y="134">$0</text><text x="0" y="34">$5</text><text class="gf-hi" x="390" y="20" text-anchor="end">capped at $5</text>${[0, 1, 2, 3, 4, 5, 6].map(k => `<text x="${40 + k * 50}" y="152" text-anchor="middle">$${k * 5}</text>`).join('')}</svg>`, 'Interest per money held');
+        + fig(`<svg class="gf-ch gf-int" viewBox="0 0 400 168" role="img" aria-label="Interest by money held, capped at $5"><path class="gf-gr" d="M40 130H390M40 110H390M40 90H390M40 70H390M40 50H390M40 30H390"/><path class="gf-st" d="${d}"/><text x="0" y="134">$0</text><text x="0" y="34">$5</text><text class="gf-hi" x="390" y="20" text-anchor="end">base cap: $5</text>${[0, 1, 2, 3, 4, 5, 6].map(k => `<text x="${40 + k * 50}" y="152" text-anchor="middle">$${k * 5}</text>`).join('')}</svg>${b.caps ? `<div class="gf-caps">${b.caps.map((c, i) => `<div style="--n:${i}"><img${i ? '' : ' class="gf-c"'} src="${DIR}${i ? 'voucher' : 'coin'}.png${V}" alt=""><span>${lab(c[0])}<b>${esc(c[1])}</b><em>reached at ${esc(c[2])}</em></span></div>`).join('')}</div>` : ''}`, 'Interest per money held');
     },
 
     versus: b => fig(`<div class="gf-vs"><div>${lab(b.sides[0][0])}<b>${esc(b.sides[0][1])}</b></div><svg class="gf-ar gf-ar2" aria-hidden="true" viewBox="0 0 90 16"><path d="M3 8H87M9 2 2 8l7 6M81 2l7 6-7 6"/></svg><div>${lab(b.sides[1][0])}<b>${esc(b.sides[1][1])}</b></div></div>`),
 
     shelf: b => fig(`<div class="gf-shelf">${b.areas.map((a, i) => `<div><span class="gf-pk" aria-hidden="true">${[['voucher'], ['pack-arcana', 'pack-celestial', 'pack-buffoon'], ['joker', 'earth']][i].map(n => `<img src="${DIR}${n}.png${V}" alt="">`).join('')}</span><b>${esc(a[0])}</b>${a[1] ? `<p>${esc(a[1])}</p>` : ''}</div>`).join('')}</div>`, 'Three areas'),
 
-    types: b => fig(`<div class="gf-types">${b.table.slice(1).map((r, i) => `<div><img src="${DIR}${['joker', 'magician', 'earth', 'ankh'][i]}.png${V}" alt=""><h4>${esc(r[0])}</h4>${lab(b.targets[i])}<p>${esc(r[1])}</p><span class="gf-chip">${esc(r[2])}</span></div>`).join('')}</div>`, 'What each card changes'),
+    types: b => fig(`<div class="gf-types">${b.table.slice(1).map((r, i) => `<div><img src="${DIR}${['joker', 'magician', 'earth', 'aura'][i]}.png${V}" alt=""><h4>${esc(r[0])}</h4>${lab(b.targets[i])}<p>${esc(r[1])}</p><span class="gf-chip">${esc(r[2])}</span></div>`).join('')}</div>`, 'What each card changes'),
 
     ante: b => fig(`<div class="gf-ante"><div><img src="${DIR}small.png${V}" alt=""><b>Small Blind</b><span>×1</span></div><i></i><div><img src="${DIR}big.png${V}" alt=""><b>Big Blind</b><span>×1.5</span></div><i></i><div><img src="${DIR}wall.png${V}" alt=""><b>Boss</b><span>×2</span></div><svg aria-hidden="true" viewBox="0 0 800 90" preserveAspectRatio="none"><path d="M60 88C120 -20 640 -20 730 70"/></svg><em>revealed at the start of the Ante</em></div>
       <div class="gf-two">${b.cards.map((c, i) => `<div class="gf-way${i ? ' gf-skip' : ''}"><h4>${esc(c.title)}</h4>${c.rows.map(r => `<div class="ga-row">${lab(r[0])}<p>${esc(r[1])}</p></div>`).join('')}</div>`).join('')}</div>`),
@@ -69,11 +69,11 @@ const ANALYSIS_FIGS = (function () {
     curve: b => {
       const X = b.data.map((_, i) => 70 + i * 690 / (b.data.length - 1)), Y = b.data.map(d => 230 - d[1] / 1000);
       const p = `M${X[0]} ${Y[0]}` + X.slice(1).map((x, i) => `C${X[i] + 115} ${Y[i]} ${x - 115} ${Y[i + 1]} ${x} ${Y[i + 1]}`).join('');
-      return fig(`<svg class="gf-ch" viewBox="0 0 830 275" role="img" aria-label="${esc(b.data.map(d => d[0] + ': ' + d[1].toLocaleString('en-US')).join(', '))}"><defs><linearGradient id="gfG" x1="0" x2="1"><stop stop-color="#D07EE0"/><stop offset="1" stop-color="#7E9BFF"/></linearGradient></defs><path class="gf-gr" d="M30 230H810M30 130H810M30 30H810"/><path d="${p}V230H70Z" fill="rgba(150,110,255,.14)"/><path d="${p}" fill="none" stroke="url(#gfG)" stroke-width="4"/>${b.data.map((d, i) => `<circle cx="${X[i]}" cy="${Y[i]}" r="7" fill="#FFFBED"/><text class="gf-v" x="${X[i]}" y="${Y[i] - 18}" text-anchor="middle">${d[1].toLocaleString('en-US')}</text><text x="${X[i]}" y="262" text-anchor="middle">${esc(d[0])}</text>`).join('')}</svg>`, b.bars);
+      return fig(`<svg class="gf-ch" viewBox="0 0 830 275" role="img" aria-label="${esc(b.data.map(d => d[0] + ': ' + d[1].toLocaleString('en-US')).join(', '))}"><defs><linearGradient id="gfG" x1="0" x2="1"><stop stop-color="#D07EE0"/><stop offset="1" stop-color="#7E9BFF"/></linearGradient></defs><path class="gf-gr" d="M30 230H810M30 130H810M30 30H810"/><path d="${p}V230H70Z" fill="rgba(150,110,255,.14)"/><path d="${p}" fill="none" stroke="url(#gfG)" stroke-width="4"/>${b.data.map((d, i) => `<g class="gf-pt"><circle cx="${X[i]}" cy="${Y[i]}" r="30" fill="transparent"/><circle class="gf-dot" cx="${X[i]}" cy="${Y[i]}" r="7" fill="#FFFBED"/><text class="gf-v" x="${X[i]}" y="${Y[i] - 18}" text-anchor="middle">${d[1].toLocaleString('en-US')}</text><text x="${X[i]}" y="262" text-anchor="middle">${esc(d[0])}</text></g>`).join('')}</svg>`, b.bars);
     },
 
     /* Escalier : un clic montre les effets cumulés jusqu'à ce niveau */
-    stair: b => fig(`<div class="gf-stair">${b.stakes.map((s, i) => `<button type="button" data-stake="${i}" aria-pressed="${i <= 5}" style="--c:${esc(s[1])};--i:${i}"><img src="${DIR}stake-${esc(s[0].toLowerCase())}.png${V}" alt=""><b>${esc(s[0])}</b></button>`).join('')}</div><div class="gf-eff">${b.stakes.map((s, i) => `<div data-eff="${i}" class="${i <= 5 ? 'on' : ''}"><img src="${DIR}stake-${esc(s[0].toLowerCase())}.png${V}" alt=""><b>${esc(s[0])}</b><span>${esc(s[2])}</span></div>`).join('')}</div>`, b.label),
+    stair: b => fig(`<div class="gf-stair">${b.stakes.map((s, i) => `<button type="button"${i === 5 ? ' class="cur"' : ''} data-stake="${i}" aria-pressed="${i <= 5}" style="--c:${esc(s[1])};--i:${i}"><img src="${DIR}stake-${esc(s[0].toLowerCase())}.png${V}" alt=""><b>${esc(s[0])}</b></button>`).join('')}</div><div class="gf-eff">${b.stakes.map((s, i) => `<div data-eff="${i}" class="${i <= 5 ? 'on' : ''}"><img src="${DIR}stake-${esc(s[0].toLowerCase())}.png${V}" alt=""><b>${esc(s[0])}</b><span>${esc(s[2])}</span></div>`).join('')}</div>`, b.label),
 
     wall: b => fig(`<div class="gf-vs gf-wall"><div>${lab(b.sides[0][0])}<b>${esc(b.sides[0][1])} ↗</b></div><div class="gf-brick"><b>The wall</b></div><div>${lab(b.sides[1][0])}<b>${esc(b.sides[1][1])} ↘</b></div></div>`),
 

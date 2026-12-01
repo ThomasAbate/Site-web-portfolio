@@ -100,7 +100,7 @@
       if (b.dataset.tab) go(+b.dataset.tab);
       else if (b.dataset.pick) pick(b.dataset.pick, +b.dataset.i);
       else if (b.dataset.stake) {
-        pop.querySelectorAll('[data-stake]').forEach(x => { x.setAttribute('aria-pressed', +x.dataset.stake <= +b.dataset.stake); });
+        pop.querySelectorAll('[data-stake]').forEach(x => { x.setAttribute('aria-pressed', +x.dataset.stake <= +b.dataset.stake); x.classList.toggle('cur', x === b); });
         pop.querySelectorAll('[data-eff]').forEach(x => { x.classList.toggle('on', +x.dataset.eff <= +b.dataset.stake); });
       }
       else if (b.dataset.flip) {
