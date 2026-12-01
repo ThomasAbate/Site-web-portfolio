@@ -62,7 +62,7 @@
 /* Boutique */
 .gf-shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } .gf-shelf > div, .gf-types > div { display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; } .gf-shelf b { font: 400 19px Outfit, sans-serif; }
 .gf-pk { display: flex; gap: 10px; } .gf-pk img { height: 112px; width: auto; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .45)); } .gf-shelf > div:last-child .gf-pk img { border-radius: 6px; }
-.gf-types { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; } .gf-types img { width: 104px; height: 144px; object-fit: cover; border-radius: 8px; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .45)); } .gf-types h4 { margin-top: 4px; } .gf-types .gf-chip { margin-top: auto; white-space: normal; border-radius: 14px; }
+.gf-types { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; } .gf-types img { height: 152px; width: auto; border-radius: 8px; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .45)); } .gf-types h4 { margin-top: 4px; } .gf-types .gf-chip { margin-top: auto; white-space: normal; border-radius: 14px; }
 
 /* Boss */
 .gf-ante { position: relative; display: grid; grid-template-columns: 110px minmax(16px, 1fr) 110px minmax(16px, 1fr) 130px; align-items: end; padding-top: 70px; } .gf-ante > div { display: flex; flex-direction: column; gap: 4px; align-items: center; text-align: center; } .gf-ante img { width: 76px; } .gf-ante div:nth-of-type(2) img { width: 86px; } .gf-ante div:nth-of-type(3) img { width: 108px; } .gf-ante b { margin-top: 4px; font: 400 18px Outfit, sans-serif; } .gf-ante span { font: 400 17px Outfit, sans-serif; color: var(--lilac-2); }
