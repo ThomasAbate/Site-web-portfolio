@@ -28,6 +28,7 @@
 
 /* ── FENÊTRE ─────────────────────────────────────────────── */
 .ga { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 24px; border: 0; background: none; color: rgb(var(--tx)); overflow: hidden; }
+dialog.ga:not([open]) { display: none; }
 .ga[open] { display: flex; align-items: center; justify-content: center; }
 .ga::backdrop { background: rgba(9, 8, 15, .76); backdrop-filter: blur(10px); animation: gaFade .35s both; }
 .ga.out::backdrop { animation: gaFade .32s .06s reverse both; }

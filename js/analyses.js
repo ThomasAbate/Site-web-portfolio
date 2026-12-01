@@ -71,7 +71,7 @@ const ANALYSES = {
           { title: 'Perishable', text: 'The joker is debuffed after 5 rounds.' },
           { title: 'Rental', text: 'Costs money every round. The real cost includes lost interest and forgone rerolls (opportunity cost).' },
         ] },
-        { note: 'Conditional pool', text: 'Some jokers only appear when the deck supports them. The Glass Joker is only offered if the player owns at least one Glass card, so the shop avoids dead offers.' },
+        { note: 'Conditional pool', text: 'Some jokers only appear when the deck supports them. The Glass Joker is only offered if the player owns at least one Glass card, so the shop avoids dead offers. This check applies in every run, even after the joker has been unlocked.' },
       ] },
       { tab: 'Bosses', title: ['Skipping and', 'bosses'], blocks: [
         { p: 'Before each Small or Big Blind, the player chooses between two paths:' },
@@ -103,15 +103,15 @@ const ANALYSES = {
       ] },
       { tab: 'Onboarding', title: ['The', 'onboarding'], blocks: [
         { p: 'Balatro brings players in through poker, then teaches them to unlearn poker.' },
-        { fig: 'link', label: 'The core tension', hot: [2, 4], items: ['Prior knowledge', 'Progressive unlocks', 'Tutorial', 'Progressive difficulty', 'Weak point: trigger order'] },
+        { fig: 'link', label: 'The core tension', hot: [0, 4], items: ['Tutorial', 'Prior knowledge', 'Progressive unlocks', 'Progressive difficulty', 'Weak point: trigger order'] },
         { steps: [
+          ['Tutorial', 'It explains how to beat the first blind, what chips, hands and the shop are, then lets the player explore. The fun comes from discovering combos on your own.'],
           ['Prior knowledge', 'Players already know the hand rankings, and card values echo blackjack (Ace = 11 chips, face cards = 10). But a levelled-up Pair can beat a Flush, and secret hands (Five of a Kind, Flush House, Flush Five) stay hidden until played.'],
           ['Progressive unlocks', 'Fewer jokers at the start means fewer interactions to understand and lower cognitive load. The collection, with its empty slots, makes players want to discover more.'],
-          ['Tutorial', 'It explains how to beat the first blind, what chips, hands and the shop are, then lets the player explore. The fun comes from discovering combos on your own.'],
           ['Progressive difficulty', 'Each Stake adds one rule on top of the previous ones. Players master one constraint before the next, but cognitive load keeps growing. This is intended; the open question is at which Stake it becomes too heavy.'],
           ['Weak point: trigger order', 'The tutorial does not explain that the left-to-right order of jokers and cards changes the score. The scoring animation shows it, but does a beginner watch closely enough?'],
         ] },
-        { note: 'The core tension', text: 'Points 3 and 5 answer each other. Letting players discover is a strength; leaving things unexplained can frustrate. Where does the game draw the line?' },
+        { note: 'The core tension', text: 'Points 1 and 5 answer each other. Letting players discover is a strength; leaving things unexplained can frustrate. Where does the game draw the line?' },
       ] },
     ],
   },

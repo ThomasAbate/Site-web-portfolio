@@ -17,20 +17,33 @@ const ANALYSIS_FIGS = (function () {
   const pic = (n, x, y, w, a, c) => `<span class="gf-as ${ROUND.includes(n) ? 'gf-round' : n.startsWith('stake-') ? 'gf-px' : 'gf-card'} ${c || ''}" style="left:${(x / 3.2).toFixed(2)}%;top:${(y / 1.8).toFixed(2)}%;width:${(w / 3.2).toFixed(2)}%;--a:${a || 0}deg"><img src="${DIR}${n}.png${V}" alt=""></span>`;
   const lines = s => `<svg class="gf-ln" viewBox="0 0 320 180" aria-hidden="true">${s}</svg>`;
   const step = x => `<path d="M${x} 86h14m-5-5l5 5-5 5"/>`;
+  /* Un groupe réagit d'un bloc au survol. Chaque élément : [image, x, y, largeur, angle, classe] */
+  const group = (...items) => {
+    const box = items.map(([n, x, y, w]) => { const h = w * (ROUND.includes(n) || n.startsWith('stake-') ? 1 : 1.37); return [x - w / 2, y - h / 2, x + w / 2, y + h / 2]; });
+    const l = Math.min(...box.map(b => b[0])), t = Math.min(...box.map(b => b[1])), r = Math.max(...box.map(b => b[2])), d = Math.max(...box.map(b => b[3]));
+    const px = v => (v / 3.2).toFixed(2) + '%', py = v => (v / 1.8).toFixed(2) + '%';
+    return `<span class="gf-g" style="transform-origin:${px((l + r) / 2)} ${py((t + d) / 2)};--hit:${py(t)} ${px(320 - r)} ${py(180 - d)} ${px(l)}">${items.map(a => pic(...a)).join('')}</span>`;
+  };
   const SCENES = {
-    core: () => ['4s', '10h', 'jh', 'qh', 'kh', 'ah', '7c', '9d'].map((n, i) => {
-      const up = i > 0 && i < 6;
-      return pic(n, 28 + i * 38, (up ? 78 : 112) + Math.abs(i - 3.5) * 2.6, 62, Math.round((i - 3.5) * 4.5), up ? 'gf-up' : 'gf-dim');
-    }).join(''),
+    core: () => {
+      const hand = ['4s', '10h', 'jh', 'qh', 'kh', 'ah', '7c', '9d'].map((n, i) => {
+        const up = i > 0 && i < 6;
+        return [n, 28 + i * 38, (up ? 78 : 112) + Math.abs(i - 3.5) * 2.6, 62, Math.round((i - 3.5) * 4.5), up ? 'gf-up' : 'gf-dim'];
+      });
+      return group(hand[0]) + group(...hand.slice(1, 6)) + group(...hand.slice(6));
+    },
     secondary: () => lines(`<g stroke="#B9C8FF">${step(66)}${step(150)}${step(219)}<path d="M282 140q0 28-34 28H70q-38 0-38-40m-7 9l7-10 7 10"/></g>`)
-      + pic('small', 32, 86, 58) + ['qh', 'kh', 'ah'].map((n, i) => pic(n, 100 + i * 16, 88 + Math.abs(i - 1) * 3, 40, (i - 1) * 12)).join('')
-      + pic('coin', 184, 98, 30) + pic('coin', 200, 86, 30) + pic('coin', 188, 70, 30) + pic('earth', 256, 88, 42, -10) + pic('magician', 278, 86, 42) + pic('joker', 298, 90, 44, 10),
-    ante: () => lines('<path stroke="#F2A0B4" stroke-dasharray="2 8" d="M50 96H250"/>') + pic('small', 48, 96, 74) + pic('big', 146, 96, 88) + pic('wall', 260, 96, 112),
+      + group(['small', 32, 86, 58])
+      + group(...['qh', 'kh', 'ah'].map((n, i) => [n, 100 + i * 16, 88 + Math.abs(i - 1) * 3, 40, (i - 1) * 12]))
+      + group(['coin', 184, 98, 30], ['coin', 200, 86, 30], ['coin', 188, 70, 30])
+      + group(['earth', 256, 88, 42, -10], ['magician', 278, 86, 42], ['joker', 298, 90, 44, 10]),
+    ante: () => lines('<path stroke="#F2A0B4" stroke-dasharray="2 8" d="M50 96H250"/>') + group(['small', 48, 96, 74]) + group(['big', 146, 96, 88]) + group(['wall', 260, 96, 112]),
     run: () => lines('<path stroke="#E9A23B" d="M24 152A136 124 0 0 1 296 152"/>')
-      + ['hook', 'fish', 'tooth', 'plant', 'serpent', 'ox', 'psychic', 'heart'].map((n, i) => { const t = Math.PI + i * Math.PI / 7; return pic(n, 160 + 136 * Math.cos(t), 152 + 124 * Math.sin(t), n === 'heart' ? 56 : 44); }).join('')
-      + ['joker', 'jester', 'mime', 'gros', 'king'].map((n, i) => pic(n, 98 + i * 31, 132 + Math.abs(i - 2) * 3, 48, (i - 2) * 7)).join(''),
-    meta: () => pic('locked', 52, 90, 82) + ['white', 'red', 'green', 'black', 'blue', 'purple', 'orange', 'gold'].map((n, i) => pic('stake-' + n, 160, 134 - i * 13, 62)).join('')
-      + ['joker', 'blue', 'earth', 'king'].map((n, i) => pic(n, 240 + i % 2 * 52, 48 + (i >> 1) * 78, 48)).join(''),
+      + ['hook', 'fish', 'tooth', 'plant', 'serpent', 'ox', 'psychic', 'heart'].map((n, i) => { const t = Math.PI + i * Math.PI / 7; return group([n, 160 + 136 * Math.cos(t), 152 + 124 * Math.sin(t), n === 'heart' ? 56 : 44]); }).join('')
+      + group(...['joker', 'jester', 'mime', 'gros', 'king'].map((n, i) => [n, 98 + i * 31, 132 + Math.abs(i - 2) * 3, 48, (i - 2) * 7])),
+    meta: () => group(['locked', 52, 90, 82])
+      + group(...['white', 'red', 'green', 'black', 'blue', 'purple', 'orange', 'gold'].map((n, i) => ['stake-' + n, 160, 134 - i * 13, 62]))
+      + group(...['joker', 'blue', 'earth', 'king'].map((n, i) => [n, 240 + i % 2 * 52, 48 + (i >> 1) * 78, 48])),
   };
 
   return {
@@ -67,7 +80,7 @@ const ANALYSIS_FIGS = (function () {
     /* Surfaces proportionnelles aux nombres */
     bubbles: b => { const v = b.cards.map(c => +c.big.replace(/\D/g, '')), m = Math.max(...v); return fig(`<div class="gf-bub">${b.cards.map((c, i) => `<div><span style="--s:${Math.round(170 * Math.sqrt(v[i] / m))}px;--c:${['#7E9BFF', '#FF8A9B', '#B58BF0', '#7FD3A0'][i % 4]}"></span><b>${esc(c.big)}</b><h4>${esc(c.title)}</h4><p>${esc(c.text)}</p></div>`).join('')}</div>`, 'Four counters, at the same scale'); },
 
-    link: b => fig(`<div class="gf-onb"><svg viewBox="0 0 500 70" preserveAspectRatio="none" aria-hidden="true"><path d="M250 68C260 0 440 0 450 68"/></svg><em>${esc(b.label)}</em>${b.items.map((t, i) => `<div class="${b.hot.includes(i) ? 'gf-hot' : ''}"><i>${i + 1}</i><span>${esc(t)}</span></div>`).join('')}</div>`),
+    link: b => fig(`<div class="gf-onb"><svg viewBox="0 0 500 70" preserveAspectRatio="none" aria-hidden="true"><path d="M50 68C70 0 430 0 450 68"/></svg><em>${esc(b.label)}</em>${b.items.map((t, i) => `<div class="${b.hot.includes(i) ? 'gf-hot' : ''}"><i>${i + 1}</i><span>${esc(t)}</span></div>`).join('')}</div>`),
 
     credit: b => `<p class="gf-cr">${esc(b.text)}</p>`,
   };
