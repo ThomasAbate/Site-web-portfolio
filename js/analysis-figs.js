@@ -6,7 +6,7 @@
 const ANALYSIS_FIGS = (function () {
   const { esc } = UI;
   /* Change ce numéro quand tu remplaces une image */
-  const V = '?v=4';
+  const V = '?v=5';
   const DIR = 'picture/balatro/';
   const lab = t => `<span class="lab">${esc(t)}</span>`;
   const fig = (html, title) => `<div class="gf-fig">${title ? lab(title) : ''}${html}</div>`;
@@ -52,9 +52,12 @@ const ANALYSIS_FIGS = (function () {
 
     /* D'où vient l'argent, où il part, puis l'escalier des intérêts */
     flow: b => {
-      const d = 'M40 130' + [1, 2, 3, 4, 5].map(k => `H${40 + k * 50}V${130 - k * 20}`).join('') + 'H380';
+      /* Même échelle pour tous les plafonds : $0 à $120 tenus, $0 à $20 d'intérêts */
+      const x = v => +(40 + v * 2.9).toFixed(1), y = v => +(170 - v * 7).toFixed(1);
+      const caps = b.caps.map(c => +c[1].replace(/\D/g, ''));
+      const step = c => `M${x(0)} ${y(0)}` + Array.from({ length: c }, (_, k) => `H${x((k + 1) * 5)}V${y(k + 1)}`).join('') + `H${x(120)}`;
       return fig(`<div class="gf-flow"><div class="gf-col">${b.cards.map((c, i) => `<div class="gf-n${i === 2 ? ' gf-save' : ''}"><h4>${esc(c.title)}</h4><p>${esc(c.text)}</p></div>`).join('')}</div>${arrow}<div class="gf-pot"><img src="${DIR}coin.png${V}" alt="">${lab('Money')}</div>${arrow}<div class="gf-col">${b.out.map((o, i) => `<div class="gf-n ${i ? 'gf-save' : 'gf-spend'}"><h4>${esc(o[0])}</h4><p>${esc(o[1])}</p></div>`).join('')}</div></div>`)
-        + fig(`<svg class="gf-ch gf-int" viewBox="0 0 400 168" role="img" aria-label="Interest by money held, capped at $5"><path class="gf-gr" d="M40 130H390M40 110H390M40 90H390M40 70H390M40 50H390M40 30H390"/><path class="gf-st" d="${d}"/><text x="0" y="134">$0</text><text x="0" y="34">$5</text><text class="gf-hi" x="390" y="20" text-anchor="end">base cap: $5</text>${[0, 1, 2, 3, 4, 5, 6].map(k => `<text x="${40 + k * 50}" y="152" text-anchor="middle">$${k * 5}</text>`).join('')}</svg>${b.caps ? `<div class="gf-caps">${b.caps.map((c, i) => `<div style="--n:${i}"><img${i ? '' : ' class="gf-c"'} src="${DIR}${i ? 'voucher' : 'coin'}.png${V}" alt=""><span>${lab(c[0])}<b>${esc(c[1])}</b><em>reached at ${esc(c[2])}</em></span></div>`).join('')}</div>` : ''}`, 'Interest per money held');
+        + fig(`<svg class="gf-ch gf-int" viewBox="0 0 400 200" role="img" aria-label="Interest by money held, by cap: ${esc(b.caps.map(c => c[0] + ' ' + c[1]).join(', '))}"><path class="gf-gr" d="${[0, 5, 10, 15, 20].map(v => `M40 ${y(v)}H${x(120)}`).join('')}"/>${[0, 5, 10, 15, 20].map(v => `<text x="32" y="${y(v) + 4}" text-anchor="end">$${v}</text>`).join('')}${[0, 25, 50, 75, 100].map(v => `<text x="${x(v)}" y="192" text-anchor="middle">$${v}</text>`).join('')}${caps.map((c, i) => `<path class="gf-gh" d="${step(c)}"/>`).join('')}${caps.map((c, i) => `<g class="gf-cap${i ? '' : ' on'}" data-capg="${i}"><path class="gf-fi" d="${step(c)}V${y(0)}Z"/><path class="gf-cu" d="M${x(c * 5)} ${y(0)}V${y(c)}"/><path class="gf-st" pathLength="1" d="${step(c)}"/><circle cx="${x(c * 5)}" cy="${y(c)}" r="4.5"/><text class="gf-hi" x="${x(120)}" y="${y(c) - 9}" text-anchor="end">cap: ${esc(b.caps[i][1])}</text></g>`).join('')}</svg><div class="gf-caps">${b.caps.map((c, i) => `<button type="button" data-cap="${i}" aria-pressed="${!i}"><img${i ? '' : ' class="gf-c"'} src="${DIR}${['coin', 'seed-money', 'money-tree'][i]}.png${V}" alt=""><span>${lab(c[0])}<b>${esc(c[1])}</b><em>reached at ${esc(c[2])}</em></span></button>`).join('')}</div>`, 'Interest per money held');
     },
 
     versus: b => fig(`<div class="gf-vs"><div>${lab(b.sides[0][0])}<b>${esc(b.sides[0][1])}</b></div><svg class="gf-ar gf-ar2" aria-hidden="true" viewBox="0 0 90 16"><path d="M3 8H87M9 2 2 8l7 6M81 2l7 6-7 6"/></svg><div>${lab(b.sides[1][0])}<b>${esc(b.sides[1][1])}</b></div></div>`),

@@ -46,6 +46,17 @@ const ANALYSES = {
         { p: 'The run is won at Ante 8. Endless mode is a bonus: the player can leave it without losing the win.' },
         { fig: 'credit', text: 'Balatro artwork: LocalThunk' },
       ] },
+      { tab: 'Feedback', title: ['Feedback and', 'game feel'], blocks: [
+        { p: 'The game never says "good combo": it makes you feel it. Feedback amplifies success and creates a strong sense of reward.' },
+        { steps: [
+          ['Sound', 'Every element that adds to the score plays a sound whose pitch rises as scoring goes on. The player feels the build-up before even reading the number.'],
+          ['Speed', 'Scoring speeds up when many elements trigger. It is a reward, but also a practical necessity: with a big build, slow scoring would become tedious.'],
+          ['Suspense', 'The score builds card by card, joker by joker. The player does not yet know if they will make it, and that wait creates anticipation.'],
+          ['Flames', 'When a single hand beats the blind\'s target, the score counter catches fire. It is the strongest visual reward in the game.'],
+          ['Music', 'The soundtrack shifts to a different variation when the player moves from a blind to the shop, and again when the Boss Blind starts. Without even looking at the interface, the player knows exactly where they are in their progression.'],
+        ] },
+        { p: 'The stronger the build, the higher the sounds climb and the faster scoring runs, all the way to the flames. The player\'s satisfaction grows with the quality of the combo they found.' },
+      ] },
       { tab: 'Economy', title: ['The', 'economy'], blocks: [
         { p: 'The game rewards efficiency and saving.' },
         { fig: 'flow', caps: [['Base cap', '$5', '$25 held'], ['Seed Money', '$10', '$50 held'], ['Money Tree', '$20', '$100 held']], out: [['Spending', 'to get stronger'], ['Saving', 'so money compounds']], cards: [

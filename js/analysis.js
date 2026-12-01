@@ -103,6 +103,10 @@
         pop.querySelectorAll('[data-stake]').forEach(x => { x.setAttribute('aria-pressed', +x.dataset.stake <= +b.dataset.stake); x.classList.toggle('cur', x === b); });
         pop.querySelectorAll('[data-eff]').forEach(x => { x.classList.toggle('on', +x.dataset.eff <= +b.dataset.stake); });
       }
+      else if (b.dataset.cap) {
+        pop.querySelectorAll('[data-cap]').forEach(x => x.setAttribute('aria-pressed', x === b));
+        pop.querySelectorAll('[data-capg]').forEach(x => x.classList.toggle('on', x.dataset.capg === b.dataset.cap));
+      }
       else if (b.dataset.flip) {
         const on = b.getAttribute('aria-pressed') !== 'true';
         b.setAttribute('aria-pressed', on);
