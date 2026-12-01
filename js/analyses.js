@@ -48,6 +48,7 @@ const ANALYSES = {
       ] },
       { tab: 'Feedback', title: ['Feedback and', 'game feel'], blocks: [
         { p: 'The game never says "good combo": it makes you feel it. Feedback amplifies success and creates a strong sense of reward.' },
+        { fig: 'clip', src: 'score', alt: 'Balatro score counter: chips and mult rise, and the flames grow with the score' },
         { steps: [
           ['Sound', 'Every element that adds to the score plays a sound whose pitch rises as scoring goes on. The player feels the build-up before even reading the number.'],
           ['Speed', 'Scoring speeds up when many elements trigger. It is a reward, but also a practical necessity: with a big build, slow scoring would become tedious.'],

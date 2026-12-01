@@ -85,6 +85,9 @@ const ANALYSIS_FIGS = (function () {
 
     link: b => fig(`<div class="gf-onb"><svg viewBox="0 0 500 70" preserveAspectRatio="none" aria-hidden="true"><path d="M50 68C70 0 430 0 450 68"/></svg><em>${esc(b.label)}</em>${b.items.map((t, i) => `<div class="${b.hot.includes(i) ? 'gf-hot' : ''}"><i>${i + 1}</i><span>${esc(t)}</span></div>`).join('')}</div>`),
 
+    /* Boucle muette : chargée à l'arrivée sur la section, un clic met en pause */
+    clip: b => `<button type="button" class="gf-clip" data-clip aria-label="${esc(b.alt)}. Play or pause"><video muted loop playsinline preload="none" width="704" height="374" poster="${DIR}${b.src}.jpg${V}" data-src="${DIR}${b.src}.mp4${V}"></video></button>`,
+
     credit: b => `<p class="gf-cr">${esc(b.text)}</p>`,
   };
 })();

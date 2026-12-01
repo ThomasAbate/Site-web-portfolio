@@ -93,7 +93,7 @@
     dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
     dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
     /* Échap reste animé même si le navigateur force la fermeture */
-    dlg.addEventListener('close', () => { clearTimeout(timer); dlg.classList.remove('out'); document.documentElement.style.overflow = ''; cur.card.querySelector('.ga-open').focus({ preventScroll: true }); $('.ga-bd > div').innerHTML = ''; cur = null; });
+    dlg.addEventListener('close', () => { unclip(); clearTimeout(timer); dlg.classList.remove('out'); document.documentElement.style.overflow = ''; cur.card.querySelector('.ga-open').focus({ preventScroll: true }); $('.ga-bd > div').innerHTML = ''; cur = null; });
     pop.addEventListener('click', e => {
       const b = e.target.closest('button');
       if (!b) return;
@@ -103,6 +103,7 @@
         pop.querySelectorAll('[data-stake]').forEach(x => { x.setAttribute('aria-pressed', +x.dataset.stake <= +b.dataset.stake); x.classList.toggle('cur', x === b); });
         pop.querySelectorAll('[data-eff]').forEach(x => { x.classList.toggle('on', +x.dataset.eff <= +b.dataset.stake); });
       }
+      else if ('clip' in b.dataset) { const v = b.querySelector('video'); if (v.dataset.on === '1') { hush(v); v.dataset.back = '0'; } else { v.dataset.back = '1'; wake(v); } }
       else if (b.dataset.cap) {
         pop.querySelectorAll('[data-cap]').forEach(x => x.setAttribute('aria-pressed', x === b));
         pop.querySelectorAll('[data-capg]').forEach(x => x.classList.toggle('on', x.dataset.capg === b.dataset.cap));
@@ -148,6 +149,29 @@
     if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2, behavior: calm() ? 'auto' : 'smooth' });
   }
 
+  /* Vidéos courtes : lues entières (blob), car l'hébergement ne sert pas de plages et Safari en exige */
+  let eye;
+  const unclip = () => { if (eye) eye.disconnect(); pop.querySelectorAll('.gf-clip video').forEach(v => { v.pause(); if (v.src) URL.revokeObjectURL(v.src); }); };
+  async function play(v) {
+    if (!v.src && !v.dataset.wait) {
+      v.dataset.wait = '1';
+      try { const r = await fetch(v.dataset.src); if (r.ok && v.isConnected) v.src = URL.createObjectURL(await r.blob()); } catch (e) { /* l'image fixe reste */ }
+      delete v.dataset.wait;
+    }
+    if (v.src && v.dataset.on === '1') v.play().catch(() => {});
+  }
+  const hush = v => { v.dataset.on = '0'; v.pause(); v.parentElement.classList.add('off'); };
+  const wake = v => { v.dataset.on = '1'; v.parentElement.classList.remove('off'); play(v); };
+  function clips(bd) {
+    if (eye) eye.disconnect();
+    eye = new IntersectionObserver(es => es.forEach(e => {
+      const v = e.target;
+      if (!e.isIntersecting) { if (v.dataset.on === '1') { hush(v); v.dataset.back = '1'; } }
+      else if (v.dataset.back !== '0') { if (v.src) v.currentTime = 0; wake(v); }
+    }), { root: bd, threshold: .4 });
+    bd.querySelectorAll('.gf-clip video').forEach(v => { if (calm()) { v.dataset.back = '0'; v.parentElement.classList.add('off'); } eye.observe(v); });
+  }
+
   function read(n, first) {
     const bd = $('.ga-bd');
     if (first) {
@@ -156,6 +180,7 @@
       pane.innerHTML = tabs.map(t => `<section class="ga-sect">${t.html(cur.a, cur)}</section>`).join('');
       bd.replaceChildren(pane);
       bd.scrollTop = 0;
+      clips(bd);
     }
     const y = n ? pop.querySelectorAll('.ga-sect')[n].offsetTop - 14 : 0;
     hold = first ? 0 : Date.now() + 900;
