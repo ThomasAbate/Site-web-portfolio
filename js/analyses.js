@@ -16,6 +16,141 @@
    ============================================================ */
 const ANALYSES = {
 
+  dofus: {
+    ready: true,
+    read: true, /* tout à la suite, sommaire à gauche */
+    question: 'Time as a Design Tool: Systems and Live Ops in DOFUS',
+    short: [
+      { title: 'Almanax', text: 'A permanent daily system: a five-minute task every day, tied to a reward that takes a year to earn.' },
+      { title: 'Live ops', text: 'Recurring events, seasons and one-time events like Nowel Island create activity peaks throughout the year.' },
+      { title: 'The tensions', text: 'Accessibility against challenge, openness against exploitation, and novelty against production cost.' },
+    ],
+    terms: [
+      ['Almanax', 'A daily offering system, one item per day of the year'],
+      ['Dolmanax', 'The reward for 365 offerings; requires level 100 to equip'],
+      ['Nowel Island', 'Île de Nowel, a seasonal zone that returns every December'],
+      ['Halouine', 'A recurring event, about two weeks in late October'],
+      ['Speedrush', 'A one-time XP rush to level 200, also an esports event'],
+      ['Kamas', 'The in-game currency'],
+      ['Hôtel de Vente', 'The player marketplace'],
+    ],
+
+    sections: [
+      { tab: 'Introduction', title: ['Time as a', 'design tool'], blocks: [
+        { p: 'DOFUS uses time in two opposite ways. As a player, I have experienced both, and as a designer I find the contrast between them very instructive.' },
+        { cards: [
+          { title: 'The Almanax', text: 'A permanent daily system. Slow, regular engagement spread over a whole year.' },
+          { title: 'Live-ops events', text: 'Events like Nowel Island. Short, intense engagement.' },
+        ] },
+        { p: 'Together they create a rhythm: daily retention on one side, activity peaks throughout the year on the other.' },
+      ] },
+
+      { tab: 'Almanax', title: ['Systems:', 'the Almanax'], blocks: [
+        { p: 'Every day, players bring a specific item, the offering, to an NPC in the Almanax temple. After 365 offerings, Théodoran Ax rewards them with the Dolmanax, which requires level 100 to equip. Each day also has a bonus that changes the game world and highlights a zone or an activity.' },
+        { fig: 'daily', title: 'One year, one offering a day', steps: [['Every day, about 5 min', 'Bring the offering', 'picture/dofus/fer.png'], ['In return', 'One page', 'picture/dofus/page.png'], ['After 365 offerings', '365 pages', ['picture/dofus/page.png', 'picture/dofus/page.png', 'picture/dofus/page.png']], ['Level 100 to equip', 'Dolmanax', 'picture/dofus/dolmanax.png']], miss: ['Missed a day?', 'The missing page can be replaced by the page of another day. Progress is never reset.'] },
+        { steps: [
+          ['Failure tolerance', 'Missing a day does not reset progress: a missing page can be replaced by the page of another day. This reduces frustration and keeps players from quitting after a single missed day.'],
+          ['Habit loop and delayed reward', 'The daily task takes about five minutes, but it is tied to a very long-term goal. A small, repeated action feeds a reward the player will only see a year later.'],
+          ['A public calendar', 'The calendar is fixed and public: fan sites and apps show upcoming offerings, so players can anticipate and prepare.'],
+        ] },
+        { h: 'An emergent economy' },
+        { p: 'Knowing tomorrow\'s offering, for example iron, creates a predictable spike in demand. Players react in three ways:' },
+        { cards: [
+          { title: 'Farm it', text: 'Harvest the resource themselves.' },
+          { title: 'Buy it', text: 'Pay kamas for it on the Hôtel de Vente.' },
+          { title: 'Speculate', text: 'Stock it in advance and sell it at a high price on the day.' },
+        ] },
+        { p: 'This is herd behavior and a self-fulfilling prophecy: everyone expects the price to rise, so everyone buys early, and that is exactly what makes it rise. The developers only wrote a simple rule; the players created the trading behavior around it. That is emergent gameplay.' },
+        { fig: 'cycle', title: 'A self-fulfilling prophecy', label: 'Self-fulfilling prophecy', steps: [
+          { title: 'Public calendar', text: 'Everyone knows tomorrow\'s offering, for example iron.', img: ['picture/dofus/page.png', 'picture/dofus/fer.png'] },
+          { title: 'Everyone expects a rise', text: 'Players expect the price to go up.', img: 'picture/dofus/fer.png', up: true },
+          { title: 'Everyone buys early', text: 'Players buy or stock the resource before the day.', img: ['picture/dofus/sac.png', 'picture/dofus/fer.png'] },
+          { title: 'The price rises', text: 'The expectation comes true.', img: 'picture/dofus/kamas-sac.png', up: true },
+        ] },
+        { note: 'Not artificial scarcity', text: 'Pokémon-style limited collections rely on artificial scarcity and FOMO (fear of missing out): the item will not come back. The Almanax item is not rare at all. It is simply in high demand for one day.' },
+      ] },
+
+      { tab: 'Bots', title: ['The side effect:', 'bots'], blocks: [
+        { p: 'Predictable demand, simple harvesting and real-money trading together make the Almanax an ideal target for bots.' },
+        { cards: [
+          { title: 'Competition', text: 'Bots and players fight over the same resources.' },
+          { title: 'Price crashes', text: 'Mass harvesting floods the marketplace.' },
+          { title: 'Unprofitable farming', text: 'Honest farming stops being worth the time.' },
+          { title: 'Unfairness', text: 'Players feel the game is no longer fair.' },
+        ] },
+        { h: 'Possible solutions, and what each one costs' },
+        { fig: 'score', title: 'At a glance', head: ['Solution', 'Cost for honest players', 'Verdict'], rows: [
+          ['Diversify offerings', 'Locks out low levels and breaks the effort-to-reward ratio', 'no', 'Bad idea'],
+          ['Reveal offerings later', 'Hurts humans more than bots', 'no', 'Does not solve it'],
+          ['Account-bound offerings', 'Kills community trading', 'best', 'One of the best, with a cost'],
+          ['Harvest limits', 'Unfair to crafters; inflation makes the quest unprofitable', 'no', 'Backfires'],
+          ['Detection and bans', 'An endless arms race', 'on', 'Already in place'],
+        ] },
+        { steps: [
+          ['Diversify offerings (dungeon items)', 'A bad idea. The Almanax must stay accessible to both low and high levels, and a level 200 dungeon item is impossible for a low-level player. The quest should also take about five minutes; a dungeon takes thirty minutes to an hour, for a reward seen in a year. That breaks the effort-to-reward ratio.'],
+          ['Reveal offerings later', 'It does not solve the problem. A bot plays 24/7 and needs no preparation time, while a human has limited play sessions. This would hurt humans more than bots.'],
+          ['Account-bound offerings', 'One of the best solutions, but it kills the community trading aspect: players selling services and resources to others. It also raises an issue if a level 100 player is asked for a level 200 item. The answer is to make the effort adapt to the player\'s level, which the game already does elsewhere (see below).'],
+          ['Harvest limits', 'Unfair to players levelling their professions. The same resources are used for crafting, so limiting harvests reduces supply, prices rise (inflation), and since the quest\'s kama reward is fixed, the quest stops being profitable.'],
+          ['Detection and bans', 'Already in place, but it is an endless arms race.'],
+        ] },
+        { h: 'The game already adapts effort to level' },
+        { p: 'In the Dofus des Veilleurs questline, the quest "Le disparu de Sufokia" asks the player for a Diamant Dimensionnel (Dimensional Diamond). It drops from a boss chosen according to the player\'s level. The required item stays the same for everyone; only the effort adapts.' },
+        { fig: 'levels', title: 'Same item, effort adapted to level', min: 100, max: 200, item: ['Required from everyone', 'Diamant Dimensionnel', 'picture/dofus/diamant.png'], rows: [
+          ['Malléfisk', '100–114', 'picture/dofus/mallefisk.png'],
+          ['Fraktale', '115–139', 'picture/dofus/fraktale.png'],
+          ['Phossile', '140–164', 'picture/dofus/phossile.png'],
+          ['XLII', '165–189', 'picture/dofus/xlii.png'],
+          ['Toxoliath', '190–200', 'picture/dofus/toxoliath.png']] },
+        { p: 'A possible extension for the Almanax: a hybrid system where players choose between the tradeable item and an account-bound version adapted to their level.' },
+        { fig: 'credit', text: 'DOFUS artwork: Ankama' },
+        { note: 'Why almost every solution fails', text: 'The bot performs exactly the same actions as the player, so any rule that limits the action also hits honest players. Only solutions that target what distinguishes bots really work: their behavior, such as playing 24/7, or things they cannot do on the player\'s behalf. An open, predictable system creates an economy, but it is also easier to exploit. The designer\'s job is to balance the two.' },
+      ] },
+
+      { tab: 'Nowel Island', title: ['Live ops:', 'Nowel Island'], blocks: [
+        { p: 'Nowel Island (Île de Nowel) is a seasonal zone that returns every year, from early December to around mid-January: about a month and a half, with exact dates varying each year. It works as a yearly ritual.' },
+        { steps: [
+          ['A monetization lever', 'Access requires a subscription, so returning players have to subscribe to get in: this drives reactivation (win-back) and conversion. The December timing helps, with holidays and free time. The risk is a subscription spike followed by a drop in January; the real challenge is keeping players after the event.'],
+          ['Production cost', 'Ankama reuses the existing island and adds new content each year: new quests, cosmetics, mounts. This is much cheaper than building a new zone.'],
+          ['A difficulty barrier, not level gating', 'Low-level players are not blocked from entering, but a level 20 character cannot solo a level 150 dungeon. The 2026 dungeons are tiered at levels 50, 100 and 180, so every stage of progression has something to do while high levels keep a challenge. Lowering every dungeon would make them too easy for high levels.'],
+          ['A volume challenge', 'One quest asks for 500 gifts, dropped by any monster. Low levels farm low-level monsters and high levels go faster, but nobody is excluded: this is horizontal difficulty rather than a skill challenge. The real goal is a time sink that keeps players engaged, and subscribed, for longer.'],
+        ] },
+        { p: 'The difficulty barrier creates either frustration or aspiration: the wish to level up fast. It also encourages grouping with friends or a guild, which adds a social layer. On a limited-time event, it adds FOMO too: a player who misses it has to wait a year.' },
+        { p: 'The volume challenge has its limit: it can turn into a grind, and repetitive tasks are exactly what bots do best. The problem from the Almanax comes back here.' },
+        { note: 'My experience', text: 'I did the event once. I have good memories of the dungeons and quests, but I was frustrated by the parts I could not do because my level was too low. That is exactly the returning or new player profile the event targets.' },
+      ] },
+
+      { tab: 'Calendar', title: ['The live-ops', 'calendar'], blocks: [
+        { p: 'Nowel is only one piece of a full yearly calendar. DOFUS mixes four types of events:' },
+        { fig: 'spectrum', title: 'Four types of events', ends: [['Predictable', 'Low FOMO'], ['Exceptional', 'Strong FOMO']], cols: [
+          ['Recurring seasonal events', 'Every year, same time', ['Halouine', 'Nowel Island', 'Vulkania', 'Galette des Was']],
+          ['Seasons', 'The year\'s common thread', ['6 seasons in 2026, for Ankama\'s 25th anniversary']],
+          ['Occasional returns', 'From time to time, no fixed date', ['Les Âmes du Kolizéum', 'Moissonneuse-Batteuse']],
+          ['One-time events', 'Once', ['15th anniversary of DOFUS', 'Speedrush', 'Chasseur de Chaos']],
+        ] },
+        { steps: [
+          ['Recurring seasonal events (rituals)', 'They come back every year at the same time: Halouine (about two weeks, late October), Nowel Island (December to January), Vulkania (summer), Galette des Was (January). Predictable for players and reusable for the team. Low FOMO: if you miss one, it comes back next year.'],
+          ['Seasons (the year\'s common thread)', 'In 2026, for Ankama\'s 25th anniversary, the year is split into 6 seasons, each with a different activity. A middle ground between recurring and one-time content.'],
+          ['Occasional returns', 'Some events, such as Les Âmes du Kolizéum or Moissonneuse-Batteuse, come back "from time to time" with no fixed date, to revive interest between big events.'],
+          ['One-time events (exceptional moments)', 'The 15th anniversary of DOFUS (October 1–29, 2019, no longer available). The Speedrush (May 30–31, 2026): an XP rush to level 200, also an esports event with a €130,000 prize pool and major esports teams. Chasseur de Chaos (April 21 – May 5, 2026): up to 7 exclusive titles, one per Chaos Boss defeated plus one for beating them all.'],
+        ] },
+        { cards: [
+          { title: 'Recurring events', text: 'Build loyalty and habit.' },
+          { title: 'One-time events', text: 'Create strong FOMO, prestige (exclusive titles are proof you were there) and external visibility: anniversaries and an esports speedrun get people talking about the game beyond its usual players.' },
+        ] },
+        { p: 'The cost: a one-time event is expensive content played only once. Ankama reduces it by reusing. The 20th anniversary event (July 16 – September 17, 2024) partly reused the 15th anniversary event, with new additions.' },
+        { note: 'The balance', text: 'Too many one-time events and players feel forced to always be online (FOMO fatigue). Too many recurring ones and the year becomes repetitive. DOFUS mixes both, with seasons linking them.' },
+      ] },
+
+      { tab: 'Conclusion', title: ['Two uses of', 'time'], blocks: [
+        { cards: [
+          { title: 'The Almanax', text: 'Keeps players connected every day, through a system that runs by itself.' },
+          { title: 'Live ops', text: 'Recurring events, seasons and one-time events create peaks throughout the year, through managed content.' },
+        ] },
+        { p: 'The two are complementary, and both show the same tensions: accessibility against challenge, openness against exploitation, and novelty against production cost.' },
+      ] },
+    ],
+  },
+
   balatro: {
     ready: true,
     read: true, /* tout à la suite, sommaire à gauche */
@@ -99,7 +234,9 @@ const ANALYSES = {
         { fig: 'curve', bars: 'Across Antes, on Purple Stake', data: [['Ante 5', 25000], ['Ante 6', 60000], ['Ante 7', 110000], ['Ante 8', 200000]] },
         { p: 'The game has already been rebalanced: on Purple Stake, patch 1.0.1 lowered the required scores of Antes 2 to 4, but raised them from Ante 6 onwards.' },
         { fig: 'stair', label: 'Added effect (cumulative)', stakes: [['White', '#F1EEE6', 'Base difficulty'], ['Red', '#F2635A', 'Small Blind gives no reward money'], ['Green', '#5FBF86', 'Required score scales faster each Ante'], ['Black', '#5A5868', 'Shop can have Eternal jokers'], ['Blue', '#5C9BF0', '−1 discard'], ['Purple', '#A77BE8', 'Required score scales even faster'], ['Orange', '#F29A4A', 'Shop can have Perishable jokers'], ['Gold', '#E8C35A', 'Shop can have Rental jokers']] },
-        { fig: 'wall', sides: [['Required scores', 'accelerate'], ['Economy', 'has already degraded']] },
+        { fig: 'wall', title: 'The Purple Stake wall', wall: 'Purple Stake', sides: [
+          ['Required scores', 'accelerate', ['Ante 8 base score: 100,000 on Green, 200,000 on Purple (×2)', 'Patch 1.0.1 raised them from Ante 6 onwards']],
+          ['Economy', 'has already degraded', ['Red: the Small Blind gives no reward money', 'Blue: one discard less', 'Base interest cap still at $5']]] },
         { note: 'Analysis: the Purple Stake wall', text: 'Players often see Purple as the main difficulty step. Hypothesis: required scores accelerate while the economy has already degraded (Red removes the Small Blind reward, Blue removes a discard, the base interest cap stays at $5). That gap is what creates the wall.' },
       ] },
       { tab: 'Meta', title: ['Meta-progression and', '100%'], blocks: [

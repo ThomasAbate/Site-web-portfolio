@@ -73,6 +73,22 @@
   let dlg, pop, cur = null, tabs = [], k = 0, seen = {}, timer = 0, hold = 0;
   const $ = s => pop.querySelector(s);
 
+  /* Courbe des intérêts : glisse du plafond actuel au nouveau */
+  function morph(g, i, label) {
+    const to = +g.dataset.caps.split(',')[i], from = +(g.dataset.cur || g.dataset.now), t0 = performance.now(), T = calm() ? 0 : 650;
+    const [fi, cu, st] = g.querySelectorAll('path'), dot = g.querySelector('circle'), txt = g.querySelector('text');
+    g.dataset.now = to; txt.textContent = 'cap: ' + label;
+    cancelAnimationFrame(+g.dataset.raf || 0);
+    const tick = now => {
+      const p = T ? Math.min(1, (now - t0) / T) : 1, e = 1 - Math.pow(1 - p, 3), c = from + (to - from) * e, d = ANALYSIS_FIGS.capPaths(c);
+      g.dataset.cur = c;
+      fi.setAttribute('d', d.fi); cu.setAttribute('d', d.cu); st.setAttribute('d', d.st);
+      dot.setAttribute('cx', d.cx); dot.setAttribute('cy', d.cy); txt.setAttribute('y', d.cy - 9);
+      if (p < 1) g.dataset.raf = requestAnimationFrame(tick);
+    };
+    g.dataset.raf = requestAnimationFrame(tick);
+  }
+
   function build() {
     dlg = document.createElement('dialog');
     dlg.className = 'ga';
@@ -106,7 +122,7 @@
       else if ('clip' in b.dataset) { const v = b.querySelector('video'); if (v.dataset.on === '1') { hush(v); v.dataset.back = '0'; } else { v.dataset.back = '1'; wake(v); } }
       else if (b.dataset.cap) {
         pop.querySelectorAll('[data-cap]').forEach(x => x.setAttribute('aria-pressed', x === b));
-        pop.querySelectorAll('[data-capg]').forEach(x => x.classList.toggle('on', x.dataset.capg === b.dataset.cap));
+        morph(b.closest('.gf-fig').querySelector('[data-caps]'), +b.dataset.cap, b.querySelector('b').textContent);
       }
       else if (b.dataset.flip) {
         const on = b.getAttribute('aria-pressed') !== 'true';

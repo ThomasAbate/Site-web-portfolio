@@ -89,7 +89,7 @@ dialog.ga:not([open]) { display: none; }
 .ga-g3.n4 { grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
 .ga-row { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 12px; align-items: baseline; padding-top: 10px; border-top: 1px solid rgba(var(--tx), .09); }
 .ga-terms { margin-top: 20px; } .ga-terms dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 0 32px; margin: 6px 0 0; }
-.ga-terms dl > div { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid rgba(var(--tx), .09); }
+.ga-terms dl > div { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid rgba(var(--tx), .09); }
 .ga-terms dt { font: 400 18px Outfit, sans-serif; color: var(--lilac-2); } .ga-terms dd { margin: 0; font-size: 15px; color: rgba(var(--tx), .82); }
 .ga-tb { overflow-x: auto; border-radius: 22px; background: rgba(10, 9, 16, .5); border: 1px solid rgba(var(--tx), .09); scrollbar-width: thin; scrollbar-color: rgba(var(--tx), .3) transparent; }
 .ga-tb table { width: 100%; min-width: 560px; border-collapse: collapse; text-align: left; font-size: 15px; line-height: 1.5; } .ga-tb :is(th, td) { padding: 12px 20px; vertical-align: top; } .ga-tb td { color: rgba(var(--tx), .82); }
