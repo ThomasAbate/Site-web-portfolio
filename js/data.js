@@ -187,7 +187,7 @@ const PROJECTS = [
       },
       {
         title: 'Unified Light Feedback (Direct & VFX)',
-        text:  "Unlike standard distance-based light checks, this method captures all light sources within the engine, including Static/Dynamic lights and Niagara VFX. This ensures consistent behaviour in complex environments where traditional line-trace methods would fail to detect ambient or particle-based lighting.",
+        text:  "Unlike standard distance-based light checks, this method captures the light the player actually receives: dynamic lights, Niagara VFX, and baked static lighting through the engine's indirect lighting for moving objects. This ensures consistent behaviour in complex environments where traditional line-trace methods would fail to detect ambient or particle-based lighting.",
       },
       {
         title: 'Multi-Modal AI Perception',
@@ -203,7 +203,7 @@ const PROJECTS = [
       { slug: 'picture/splinter-cell-prototype/gallery-light-sensor.png',         title: 'Light Sensor',
         desc: "The light sensor is a capture camera pointed at a small proxy mesh that follows the player. The mesh receives the same light as the player, so its brightness tells the game how visible the player is." },
       { slug: 'picture/splinter-cell-prototype/gallery-Seencomponet2d.png',         title: 'Scene Capture 2D',
-        desc: "The Scene Capture 2D renders the proxy mesh into a small render target (T_LightSensor). Because this is a real render, it picks up every light in the scene, including static and dynamic lights and Niagara VFX. A line trace towards each light would miss many of them." },
+        desc: "The Scene Capture 2D renders the proxy mesh into a small render target (T_LightSensor). Because this is a real render, it picks up dynamic lights and Niagara VFX directly, and baked static lighting in an approximate form, as any moving object receives it. A line trace towards each light would miss many of them." },
       { slug: 'picture/splinter-cell-prototype/gallery-light-sensor-blueprint.png', title: 'Light Sensor Blueprint',
         desc: "Every tick, three pixels of the render target are read from different faces of the mesh. Their red values are added together and multiplied by a tuning value. Three samples instead of one keep a single shaded face from distorting the result. The final value goes to the HUD through an interface (BPI Sensor) and becomes the player's current visibility, which the AI uses for detection." },
     ],
