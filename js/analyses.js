@@ -107,11 +107,11 @@ const ANALYSES = {
       ] },
 
       { tab: 'Nowel Island', title: ['Live ops:', 'Nowel Island'], blocks: [
-        { p: 'Nowel Island (Île de Nowel) is a seasonal zone that returns every year, from early December to around mid-January: about a month and a half, with exact dates varying each year. It works as a yearly ritual.' },
+        { p: 'Nowel Island (Île de Nowel) is a seasonal zone that returns every year, from early December to early January: about five weeks, with exact dates varying each year. It works as a yearly ritual.' },
         { steps: [
           ['A monetization lever', 'Access requires a subscription, so returning players have to subscribe to get in: this drives reactivation (win-back) and conversion. The December timing helps, with holidays and free time. The risk is a subscription spike followed by a drop in January; the real challenge is keeping players after the event.'],
           ['Production cost', 'Ankama reuses the existing island and adds new content each year: new quests, cosmetics, mounts. This is much cheaper than building a new zone.'],
-          ['A difficulty barrier, not level gating', 'Low-level players are not blocked from entering, but a level 20 character cannot solo a level 150 dungeon. The 2026 dungeons are tiered at levels 50, 100 and 180, so every stage of progression has something to do while high levels keep a challenge. Lowering every dungeon would make them too easy for high levels.'],
+          ['A difficulty barrier, not level gating', 'Low-level players are not blocked from entering, but a level 20 character cannot solo a level 150 dungeon. The 2026 dungeons are tiered at levels 50, 110 and 180, so every stage of progression has something to do while high levels keep a challenge. Lowering every dungeon would make them too easy for high levels.'],
           ['A volume challenge', 'One quest asks for 500 gifts, dropped by any monster. Low levels farm low-level monsters and high levels go faster, but nobody is excluded: this is horizontal difficulty rather than a skill challenge. The real goal is a time sink that keeps players engaged, and subscribed, for longer.'],
         ] },
         { p: 'The difficulty barrier creates either frustration or aspiration: the wish to level up fast. It also encourages grouping with friends or a guild, which adds a social layer. On a limited-time event, it adds FOMO too: a player who misses it has to wait a year.' },

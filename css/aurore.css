@@ -660,3 +660,11 @@ body.au .stack { border-radius: 16px; }
 /* Analyse : fenêtre 16 px, cases 8 px */
 body.au .ga-pop { border-radius: 16px; }
 body.au :is(.gf-fig, .gf-b, .gf-clip, .gf-caps button, .ga-k, .ga-note, .ga-tb, .ga-bars, .ga-nd, .ga-map, .ga-beat, .ga-p) { border-radius: 8px; }
+
+/* Process : boucle de playtest sous une étape */
+.step-t .loop { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; padding: 8px 14px; border-radius: 10px; font: 400 15px/1.4 Outfit, sans-serif; color: var(--lilac-2); background: rgba(var(--tx), .06); border: 1px solid rgba(var(--tx), .12); }
+.step-t .loop b { font-size: 20px; line-height: 1; }
+/* Logos Steam / itch.io / Game Jam dans les boutons : prennent la couleur du texte du bouton */
+.pf { flex: none; width: 18px; height: 18px; background: currentColor; -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+/* Lueurs immobiles partout : en bougeant elles entraient et sortaient du fondu ou du bord des cartes (flash, comme sur la Demo Reel) */
+.au .blobs i { animation: none; }

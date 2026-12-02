@@ -429,8 +429,10 @@ const PROJECTS = [
     /* Section Process : une image de la galerie par étape. text (optionnel) remplace desc. */
     process: [
       { label: 'Intention', slug: 'picture/fk-this-job/Gallery-Fuck_This_Job_LD3_Intention.png' },
-      { label: 'Blockout',  slug: 'picture/fk-this-job/Gallery-Fuck_This_Job_LD3_Blockout.png' },
-      { label: 'Final',     slug: 'picture/fk-this-job/Gallery-Fuck_This_Job_LD_Labo.jpg' },
+      { label: 'Blockout',  slug: 'picture/fk-this-job/Gallery-Fuck_This_Job_LD3_Blockout.png',
+        loop: 'Playtested, then reworked and tested again until the layout works' },
+      { label: 'Final',     slug: 'picture/fk-this-job/Gallery-Fuck_This_Job_LD_Labo.jpg',
+        loop: 'Playtested again, then reworked and tested again until it works' },
       { label: 'Playtest',  slug: 'picture/fk-this-job/Gallery-Fuck_This_Job_LD_Dark_Office.jpg',
         text: "Playtests (9 players per session) showed some players getting lost. I added coloured guide lines on the floor, like those in hospitals, then tested again: players no longer got lost." },
     ],

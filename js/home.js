@@ -24,7 +24,7 @@
         ${p.factLine ? `<p class="st-f">${esc(p.factLine.filter(f => f !== 'Unreal Engine 5').join(' · '))}</p>` : ''}
         <p class="st-p">${esc(p.factLine ? p.intro : p.shortDesc)}</p>
         <div class="chips">${p.wip ? '<span class="chip wip">Work in progress</span>' : ''}${(p.focus || []).map((f, i) => `<span class="chip ${COLORS[i % 3]}">${esc(f)}</span>`).join('')}</div>
-        <div class="st-a"><a class="btn" href="${url}">View project <span class="ar" aria-hidden="true">→</span></a>${p.steamURL ? `<a class="ghost" href="${esc(p.steamURL)}" target="_blank" rel="noopener">Steam</a>` : ''}</div>
+        <div class="st-a"><a class="btn" href="${url}">View project <span class="ar" aria-hidden="true">→</span></a>${p.steamURL ? `<a class="ghost" href="${esc(p.steamURL)}" target="_blank" rel="noopener"><i class="pf" style="-webkit-mask-image:url(picture/icons-steam.png);mask-image:url(picture/icons-steam.png)" aria-hidden="true"></i>Steam</a>` : ''}</div>
       </div>
       <div class="col">
         <a class="t main" href="${url}" aria-label="View ${esc(p.name)}">${shots.map((s, i) => `<span class="lay${i ? '' : ' on'}">${imgTag(s.src, s.slug, '', 'loading="lazy" decoding="async"')}${s.cap ? `<span class="cap">${esc(s.cap)}</span>` : ''}</span>`).join('')}</a>

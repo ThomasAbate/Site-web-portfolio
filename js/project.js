@@ -41,9 +41,11 @@
   if (videos.length) sections.push(['trailer', videos.length > 1 ? 'Videos' : 'Trailer', '']);
   if (gallery.length) sections.push(['gallery', 'Gallery', gallery.length]);
 
-  const links = [['steamURL', 'Play on Steam'], ['itchURL', 'itch.io page'], ['ggjURL', 'Global Game Jam']]
+  /* Boutons de téléchargement, avec le logo de la plateforme */
+  const pf = ic => `<i class="pf" style="-webkit-mask-image:url(picture/icons-${ic}.png);mask-image:url(picture/icons-${ic}.png)" aria-hidden="true"></i>`;
+  const links = [['steamURL', 'Play on Steam', 'steam'], ['itchURL', 'itch.io page', 'itch-io'], ['ggjURL', 'Global Game Jam', 'game-jam']]
     .filter(([k]) => p[k] && p[k] !== 'placeholder')
-    .map(([k, t], i) => `<a class="${i ? 'ghost' : 'btn'}" href="${esc(p[k])}" target="_blank" rel="noopener">${t}${i ? '' : ' <span class="ar" aria-hidden="true">→</span>'}</a>`);
+    .map(([k, t, ic], i) => `<a class="${i ? 'ghost' : 'btn'}" href="${esc(p[k])}" target="_blank" rel="noopener">${pf(ic)}${t}${i ? '' : ' <span class="ar" aria-hidden="true">→</span>'}</a>`);
 
   const all = getProjectsByCategory('all');
   const at = all.findIndex(x => x.id === p.id);
@@ -55,7 +57,7 @@
     return `<div class="step">
       <button type="button" class="shot" data-open="${s.i}" aria-label="Open image: ${esc(g.title)}">${imgTag(light(g.slug), g.slug, g.alt || g.title, 'loading="lazy" decoding="async" width="960" height="540"')}</button>
       <div class="step-t"><span class="n gt" aria-hidden="true">${pad(n + 1)}</span><span class="kick">${esc(s.label)}</span><h3>${label(g.title)}</h3>
-        <p class="i">${esc(g.intent)}</p><p class="d">${esc(s.text || g.desc)}</p></div></div>`;
+        <p class="i">${esc(g.intent)}</p><p class="d">${esc(s.text || g.desc)}</p>${s.loop ? `<p class="loop"><b aria-hidden="true">↺</b>${esc(s.loop)}</p>` : ''}</div></div>`;
   };
   const slide = (g, i, n) => `<button type="button" class="sl" data-open="${i}" style="--i:${n}">
       <span class="md">${imgTag(thumb(p, g.slug), g.slug, g.alt || g.title, 'loading="lazy" decoding="async" width="960" height="720"')}${g.wip ? '<span class="chip wip">Work in progress</span>' : ''}</span>
