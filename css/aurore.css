@@ -253,7 +253,7 @@ html { scroll-behavior: smooth; background: var(--bg); scroll-padding-top: 96px;
   .p-img { min-height: 0; aspect-ratio: 16 / 9; margin: 0 16px 16px; }
   .side { position: static; }
   .toc .lab { display: none; }
-  .toc { flex-direction: row; flex-wrap: wrap; }
+  .toc { flex-direction: row; flex-wrap: wrap; } .toc a { gap: 8px; } .toc a span + span { opacity: .55; font-size: .85em; }
   .p-links { flex-direction: row; flex-wrap: wrap; }
 }
 @media (max-width: 900px) {
