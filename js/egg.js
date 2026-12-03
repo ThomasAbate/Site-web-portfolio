@@ -70,6 +70,9 @@
       x += nx * side; y += ny * side;
       live.push({ d: d, x: x - s / 2, y: y - s / 2, vx: vx * .12 + (Math.random() - .5) * .6, vy: vy * .12 - .4 - Math.random() * .5,
         r: Math.random() * 360, vr: (Math.random() - .5) * 9, t: 0, life: 900 + Math.random() * 450 });
+      /* Trop de touches à l'écran : on retire la plus ancienne au lieu de bloquer la traînée */
+      for (var o = 0, alive = 0; o < live.length; o++) if (live[o].kill === undefined) alive++;
+      for (o = 0; alive > 45 && o < live.length; o++) if (live[o].kill === undefined) { live[o].kill = live[o].t; alive--; }
       if (!raf) raf = requestAnimationFrame(step);
     }
     function step(now) {
@@ -77,29 +80,38 @@
       live = live.filter(function (q) {
         q.t += dt;
         var u = q.t / q.life;
-        if (u >= 1) { q.d.remove(); return false; }
+        /* Touche en trop : fondu rapide (180 ms) au lieu de disparaître d'un coup */
+        var fade = q.kill === undefined ? 1 : 1 - (q.t - q.kill) / 180;
+        if (u >= 1 || fade <= 0) { q.d.remove(); return false; }
         q.vy -= .004 * dt; q.vx *= .985; q.vy *= .985;
         q.x += q.vx * dt / 16; q.y += q.vy * dt / 16; q.r += q.vr * dt / 16;
         var pop = u < .12 ? .4 + u / .12 * .75 : 1.15 - (u - .12) * .55; /* apparaît, rebondit, puis rétrécit */
         q.d.style.transform = 'translate(' + q.x + 'px,' + q.y + 'px) rotate(' + q.r + 'deg) scale(' + pop + ')';
-        q.d.style.opacity = u < .6 ? 1 : 1 - (u - .6) / .4;
+        q.d.style.opacity = (u < .6 ? 1 : 1 - (u - .6) / .4) * fade;
         return true;
       });
       raf = live.length ? requestAnimationFrame(step) : 0;
       if (!raf) prev = 0;
     }
-    addEventListener('pointermove', function (e) {
-      if (px === null) { px = e.clientX; py = e.clientY; return; }
-      var dx = e.clientX - px, dy = e.clientY - py, dist = Math.hypot(dx, dy);
-      vx = dx; vy = dy; acc += dist;
+    /* Souris : pointermove. Doigt : touchmove, car le défilement de la page coupe les pointermove */
+    addEventListener('pointermove', function (e) { if (e.pointerType !== 'touch') move(e.clientX, e.clientY); });
+    addEventListener('touchstart', function () { px = null; }, { passive: true });
+    addEventListener('touchmove', function (e) { var t = e.touches[0]; if (t) move(t.clientX, t.clientY); }, { passive: true });
+    function move(cx, cy) {
+      if (px === null) { px = cx; py = cy; return; }
+      var dx = cx - px, dy = cy - py, dist = Math.hypot(dx, dy);
+      /* Élan hérité limité : un aller-retour très rapide ne projette plus les touches au loin */
+      var lim = 14, sp = dist > lim ? lim / dist : 1;
+      vx = dx * sp; vy = dy * sp; acc += dist;
       var gap = calm ? 60 : 26;
-      /* Plusieurs touches si la souris va vite, réparties le long du trajet */
-      while (acc >= gap && live.length < 60) {
-        acc -= gap;
-        var f = 1 - acc / (dist || 1);
+      /* Au plus 4 touches par mouvement, réparties sur tout le trajet */
+      var cnt = Math.min(4, Math.floor(acc / gap));
+      for (var j = 1; j <= cnt; j++) {
+        var f = j / cnt;
         spawn(px + dx * f, py + dy * f, -dy / (dist || 1), dx / (dist || 1));
       }
-      px = e.clientX; py = e.clientY;
-    });
+      acc = cnt === 4 ? 0 : acc - cnt * gap;
+      px = cx; py = cy;
+    }
   }
 })();
