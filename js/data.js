@@ -447,7 +447,7 @@ const PROJECTS = [
       { label: 'Final',     slug: 'picture/fk-this-job/Gallery-Fuck_This_Job_LD_Labo.jpg',
         loop: 'Playtested again, then reworked and tested again until it works' },
       { label: 'Playtest',  slug: 'picture/fk-this-job/Gallery-Fuck_This_Job_LD_Dark_Office.jpg',
-        text: "Playtests (9 players per session) showed some players getting lost. I added coloured guide lines on the floor, like those in hospitals, then tested again: players no longer got lost." },
+        text: "Same loop on other levels. In the Open Space and the Dark Office, playtests (9 players per session) showed some players getting lost. I added coloured guide lines on the floor, like those in hospitals, then tested again: players no longer got lost." },
     ],
     intro:         "A project that places nervous gameplay and visual clarity at the heart of every design decision, with DOOM 2016 as a reference.",
     bullets: [
