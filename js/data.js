@@ -97,7 +97,7 @@ const PROJECTS = [
     categoryLabel: 'Game Jam',
     year:          '2026',
     shortDesc:     'Game Jam Project (2026)',
-    factLine:      ['Global Game Jam 2026', '48 hours', 'Unreal Engine 5'],
+    factLine:      ['Global Game Jam 2026', 'Team of 8', '48 hours', 'Unreal Engine 5'],
     intro:         "For this Game Jam I focused on creating a high-energy, 'juicy' experience while maintaining player clarity under pressure. My contributions centred on three core pillars:",
     bullets: [
       {
@@ -139,7 +139,7 @@ const PROJECTS = [
     categoryLabel: 'Game Jam',
     year:          '2024',
     shortDesc:     'Game Jam Project (2024)',
-    factLine:      ['Global Game Jam 2024', '48 hours', 'Unreal Engine 5'],
+    factLine:      ['Global Game Jam 2024', 'Team of 8', '48 hours', 'Unreal Engine 5'],
     intro:         "For this project I focused on creating a chaotic, high-stakes service experience where the 'game feel' was paramount. My contributions centred on enhancing tactile feedback and character presence:",
     bullets: [
       {
@@ -187,7 +187,7 @@ const PROJECTS = [
     categoryLabel: 'Personal Project',
     year:          '2026',
     shortDesc:     'Prototyping luminance-driven detection and systemic stealth mechanics',
-    factLine:      ['Personal project', 'Unreal Engine 5'],
+    factLine:      ['Solo project', 'Unreal Engine 5'],
     intro:         "The objective of this prototype was to build a systemic stealth framework where player visibility is calculated in real-time based on global illumination (Direct Light and VFX):",
     bullets: [
       {
@@ -233,7 +233,7 @@ const PROJECTS = [
     categoryLabel: 'Personal Project',
     year:          '2026',
     shortDesc:     'Prototyping a modular level-selection hub from scratch',
-    factLine:      ['Personal project', 'Unreal Engine 5'],
+    factLine:      ['Solo project', 'Unreal Engine 5'],
     intro:         "For this project I took full ownership of the development lifecycle, from system architecture to implementation. My focus was on creating a modular and scalable level-select hub inspired by classic platformers, centred on three core technical pillars:",
     bullets: [
       {
@@ -273,7 +273,7 @@ const PROJECTS = [
     categoryLabel: 'Personal Project',
     year:          '2025',
     shortDesc:     'Prototyping fast-paced platformers',
-    factLine:      ['Personal project', 'Unreal Engine 5'],
+    factLine:      ['Solo project', 'Unreal Engine 5'],
     intro:         "Inspired by the fluid momentum of Mirror's Edge and Ghostrunner, I developed a high-speed movement prototype focused on kinetic feedback and precise player control. My work centred on creating a seamless synergy between player velocity and visual immersion:",
     bullets: [
       {
@@ -312,7 +312,7 @@ const PROJECTS = [
     categoryLabel: 'Personal Project',
     year:          '2025',
     shortDesc:     'Prototyping logic-driven 3D object inspection & spatial puzzles',
-    factLine:      ['Personal project', 'Unreal Engine 5'],
+    factLine:      ['Solo project', 'Unreal Engine 5'],
     intro:         "For this prototype I wanted to recreate the iconic interaction and inspection system from the Resident Evil series. My goal was to turn 3D object manipulation into a fluid and intuitive puzzle mechanic:",
     bullets: [
       {
@@ -678,7 +678,7 @@ const PROJECTS = [
     categoryLabel: 'School Project',
     year:          '2025',
     shortDesc:     '1-Week Team Exercise as Game Designer / Level Designer',
-    factLine:      ['Game & Level Designer', 'Team exercise', '1 week', 'Unreal Engine 5'],
+    factLine:      ['Game & Level Designer', 'Team of 3', '1 week', 'Unreal Engine 5'],
     intro:         "During this week-long collaboration, I served as the bridge between design and code. My goal was to create a responsive jetpack system by defining clear technical requirements for the programming team while ensuring a polished player experience:",
     bullets: [
       {
@@ -721,7 +721,7 @@ const PROJECTS = [
     categoryLabel: 'School Project',
     year:          '2025',
     shortDesc:     '1-Week Team Exercise as Game Designer / Level Designer',
-    factLine:      ['Game & Level Designer', 'Team exercise', '1 week', 'Unreal Engine 5'],
+    factLine:      ['Game & Level Designer', 'Team of 8', '1 week', 'Unreal Engine 5'],
     intro:         "I designed an immersive horror experience where the player explores an abandoned factory through the lens of a live stream. My goal was to merge industrial realism with a claustrophobic 'Found Footage' aesthetic, centred on three technical pillars:",
     bullets: [
       {
