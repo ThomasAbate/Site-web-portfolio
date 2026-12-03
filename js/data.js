@@ -97,6 +97,7 @@ const PROJECTS = [
     categoryLabel: 'Game Jam',
     year:          '2026',
     shortDesc:     'Game Jam Project (2026)',
+    factLine:      ['Global Game Jam 2026', '48 hours', 'Unreal Engine 5'],
     intro:         "For this Game Jam I focused on creating a high-energy, 'juicy' experience while maintaining player clarity under pressure. My contributions centred on three core pillars:",
     bullets: [
       {
@@ -121,7 +122,7 @@ const PROJECTS = [
     trailerID:     'hBTu7WFeQU0',
     ggjURL:        'https://globalgamejam.org/games/2026/mask-snatchers-5',
     gallery: [
-      { slug: 'picture/mask-snatchers/gallery-Animation de course du joueur.png', title: 'Animation de course du joueur',
+      { slug: 'picture/mask-snatchers/gallery-Animation de course du joueur.png', title: 'Player Run Animation',
         desc: "The hands are animated procedurally. A looping timeline swings each hand between two positions, and the result is blended with the rest pose using velocity ÷ max speed. Standing still keeps the hands at rest and full speed gives the full swing, so the animation always matches what the player is doing with the stick." },
       { slug: 'picture/mask-snatchers/gallery-Shared player camera.png',          title: 'Shared Player Camera',
         desc: "Both players share a single top-down view while they stay close, so each always sees where the other is and the fight stays readable." },
@@ -138,6 +139,7 @@ const PROJECTS = [
     categoryLabel: 'Game Jam',
     year:          '2024',
     shortDesc:     'Game Jam Project (2024)',
+    factLine:      ['Global Game Jam 2024', '48 hours', 'Unreal Engine 5'],
     intro:         "For this project I focused on creating a chaotic, high-stakes service experience where the 'game feel' was paramount. My contributions centred on enhancing tactile feedback and character presence:",
     bullets: [
       {
@@ -150,7 +152,7 @@ const PROJECTS = [
       },
       {
         title: 'Visceral Feedback Systems',
-        text:  "Engineered a feedback loop featuring tiered camera shakes for soul-snatching phases and haptic Force Feedback for player-vs-player collisions, intensifying the impact of every action.",
+        text:  "Built a feedback loop featuring tiered camera shakes for soul-snatching phases and haptic Force Feedback for player-vs-player collisions, intensifying the impact of every action.",
       },
     ],
     focus:         ['Game Feel', 'Technical Animation', 'Feedback Systems'],
@@ -174,16 +176,23 @@ const PROJECTS = [
   ════════════════════════════════════════════════ */
   {
     id:            'splinter-cell-prototype',
+    /* 3 miniatures de la carte sur l'accueil (versions légères dans picture/web/home/) */
+    homeShots: [
+      'picture/splinter-cell-prototype/gallery-Shadow_Map.png',
+      'picture/splinter-cell-prototype/gallery-light-sensor.png',
+      'picture/splinter-cell-prototype/gallery-light-sensor-blueprint.png',
+    ],
     name:          'Splinter Cell: Prototype',
     category:      'personal',
     categoryLabel: 'Personal Project',
     year:          '2026',
     shortDesc:     'Prototyping luminance-driven detection and systemic stealth mechanics',
-    intro:         "The objective of this prototype was to engineer a systemic stealth framework where player visibility is calculated in real-time based on global illumination (Direct Light and VFX):",
+    factLine:      ['Personal project', 'Unreal Engine 5'],
+    intro:         "The objective of this prototype was to build a systemic stealth framework where player visibility is calculated in real-time based on global illumination (Direct Light and VFX):",
     bullets: [
       {
         title: 'Real-Time Luminance Extraction',
-        text:  "Engineered a visibility detection system using a SceneCaptureComponent2D parented to a proxy mesh above the player. By sampling the Render Target data, I extracted raw luminance values to calculate a precise exposure float, which is the core variable for the player's detection state.",
+        text:  "Built a visibility detection system using a SceneCaptureComponent2D parented to a proxy mesh above the player. By sampling the Render Target data, I extracted raw luminance values to calculate a precise exposure float, which is the core variable for the player's detection state.",
       },
       {
         title: 'Unified Light Feedback (Direct & VFX)',
@@ -208,7 +217,8 @@ const PROJECTS = [
         desc: "Every tick, three pixels of the render target are read from different faces of the mesh. Their red values are added together and multiplied by a tuning value. Three samples instead of one keep a single shaded face from distorting the result. The final value goes to the HUD through an interface (BPI Sensor) and becomes the player's current visibility, which the AI uses for detection." },
     ],
     featured: true,
-    homeFeatured: false, /* Retiré de l'accueil (reste sur la page Works) */
+    homeFeatured: true,
+    homeFeaturedOrder: 2, /* ← 2ème carte sur l'accueil */
   },
   {
     id:            'tikivolcano',
@@ -223,11 +233,12 @@ const PROJECTS = [
     categoryLabel: 'Personal Project',
     year:          '2026',
     shortDesc:     'Prototyping a modular level-selection hub from scratch',
+    factLine:      ['Personal project', 'Unreal Engine 5'],
     intro:         "For this project I took full ownership of the development lifecycle, from system architecture to implementation. My focus was on creating a modular and scalable level-select hub inspired by classic platformers, centred on three core technical pillars:",
     bullets: [
       {
         title: 'Spline-Based Modular Hub',
-        text:  "Engineered a spline-driven path system in Unreal that allows for rapid iteration, significantly streamlining the hub creation workflow.",
+        text:  "Built a spline-driven path system in Unreal that allows for rapid iteration, significantly streamlining the hub creation workflow.",
       },
       {
         title: 'State Persistence & Management',
@@ -262,11 +273,12 @@ const PROJECTS = [
     categoryLabel: 'Personal Project',
     year:          '2025',
     shortDesc:     'Prototyping fast-paced platformers',
+    factLine:      ['Personal project', 'Unreal Engine 5'],
     intro:         "Inspired by the fluid momentum of Mirror's Edge and Ghostrunner, I developed a high-speed movement prototype focused on kinetic feedback and precise player control. My work centred on creating a seamless synergy between player velocity and visual immersion:",
     bullets: [
       {
         title: 'Kinetic Feedback & Velocity Visualisation',
-        text:  "Engineered a dynamic VFX suite to simulate high-speed movement. Developed a system that scales speed lines, a tunnel-vision shader, and radial blur intensity in real-time based on the player's current velocity, creating an instinctive sense of acceleration.",
+        text:  "Created a dynamic VFX suite to simulate high-speed movement. Developed a system that scales speed lines, a tunnel-vision shader, and radial blur intensity in real-time based on the player's current velocity, creating an instinctive sense of acceleration.",
       },
       {
         title: 'Advanced Momentum-Based 3C',
@@ -300,11 +312,12 @@ const PROJECTS = [
     categoryLabel: 'Personal Project',
     year:          '2025',
     shortDesc:     'Prototyping logic-driven 3D object inspection & spatial puzzles',
+    factLine:      ['Personal project', 'Unreal Engine 5'],
     intro:         "For this prototype I wanted to recreate the iconic interaction and inspection system from the Resident Evil series. My goal was to turn 3D object manipulation into a fluid and intuitive puzzle mechanic:",
     bullets: [
       {
         title: '360° Multi-Input Inspection',
-        text:  "Engineered a comprehensive inspection system allowing players to rotate items across all axes. Ensured full compatibility between mouse/keyboard and controller, providing smooth and responsive feedback that keeps the object at the heart of the player experience.",
+        text:  "Built an inspection system allowing players to rotate items across all axes. Ensured full compatibility between mouse/keyboard and controller, providing smooth and responsive feedback that keeps the object at the heart of the player experience.",
       },
       {
         title: 'Tolerance-Based Puzzle Logic',
@@ -348,6 +361,7 @@ const PROJECTS = [
     categoryLabel: 'Personal Project',
     year:          '2026',
     shortDesc:     'Free-to-play tower defense on Roblox, solo and PvP. Solo project (design and development).',
+    factLine:      ['Solo project', 'Design & development', 'Roblox Studio'],
     intro:         "Free-to-play tower defense on Roblox with a solo progression loop and a 1v1 PvP mode (ranked and unranked). I design and develop it alone.",
     bullets: [
       {
@@ -405,8 +419,7 @@ const PROJECTS = [
         alt: "Versus screen with two Roblox avatars on either side of a red VS, their usernames below, and the rank Noob 4 under each one." },
     ],
     featured: false,
-    homeFeatured: true,
-    homeFeaturedOrder: 2, /* ← 2ème carte sur l'accueil */
+    homeFeatured: false, /* Retiré de l'accueil (reste sur la page Works) */
   },
   /* ════════════════════════════════════════════════
      SCHOOL — Projets scolaires (ARTFX)
@@ -630,7 +643,7 @@ const PROJECTS = [
     bullets: [
       {
         title: '3D Character & 3C Adaptation',
-        text:  "Re-engineered the original 2D movement logic into a functional 3D system. Adapted the character's weight and agility to ensure the controls felt modern while staying faithful to the deliberate, cinematic feel of the source material.",
+        text:  "Translated the original 2D movement logic into a functional 3D system. Adapted the character's weight and agility to ensure the controls felt modern while staying faithful to the deliberate, cinematic feel of the source material.",
       },
       {
         title: 'Progression & GPE Design',
@@ -665,11 +678,12 @@ const PROJECTS = [
     categoryLabel: 'School Project',
     year:          '2025',
     shortDesc:     '1-Week Team Exercise as Game Designer / Level Designer',
-    intro:         "During this week-long collaboration, I served as the bridge between design and code. My goal was to create a highly responsive jetpack system by defining clear technical requirements for the programming team while ensuring a polished player experience:",
+    factLine:      ['Game & Level Designer', 'Team exercise', '1 week', 'Unreal Engine 5'],
+    intro:         "During this week-long collaboration, I served as the bridge between design and code. My goal was to create a responsive jetpack system by defining clear technical requirements for the programming team while ensuring a polished player experience:",
     bullets: [
       {
         title: '3C Design',
-        text:  "Engineered the Character, Controls, and Camera by providing programmers with precise logic and variables. Focused on iterative tuning to ensure the input-to-action loop felt fluid and immediate.",
+        text:  "Designed the Character, Controls, and Camera, providing programmers with precise logic and variables. Focused on iterative tuning to ensure the input-to-action loop felt fluid and immediate.",
       },
       {
         title: 'Systems Architecture & Tuning',
@@ -707,15 +721,16 @@ const PROJECTS = [
     categoryLabel: 'School Project',
     year:          '2025',
     shortDesc:     '1-Week Team Exercise as Game Designer / Level Designer',
+    factLine:      ['Game & Level Designer', 'Team exercise', '1 week', 'Unreal Engine 5'],
     intro:         "I designed an immersive horror experience where the player explores an abandoned factory through the lens of a live stream. My goal was to merge industrial realism with a claustrophobic 'Found Footage' aesthetic, centred on three technical pillars:",
     bullets: [
       {
         title: 'Blueprint-Driven Level Design',
-        text:  "Engineered a realistic industrial environment inspired by authentic historical brewery floor plans. Implemented a modular sub-level system in Unreal Engine to optimise the technical workflow and ensure a clean, scalable project structure for the art team.",
+        text:  "Designed a realistic industrial environment inspired by authentic historical brewery floor plans. Implemented a modular sub-level system in Unreal Engine to optimise the technical workflow and ensure a clean, scalable project structure for the art team.",
       },
       {
         title: 'Kinetic 3C & Motor Latency',
-        text:  "Developed a custom camera system to simulate the 'Found Footage' look. Engineered a unique kinetic effect simulating motor latency to mimic the physical weight of the head, intentionally slowing response times to heighten player stress and vulnerability.",
+        text:  "Developed a custom camera system to simulate the 'Found Footage' look. Created a kinetic effect simulating motor latency to mimic the physical weight of the head, intentionally slowing response times to heighten player stress and vulnerability.",
       },
       {
         title: 'Atmospheric Environmental Storytelling',

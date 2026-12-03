@@ -83,7 +83,7 @@
   const t0 = performance.now();
   (function tick() {
     if (stage !== 'load') return;
-    const k = Math.max(0, Math.min(1, (performance.now() - t0 - 600) / 1400));
+    const k = Math.max(0, Math.min(1, (performance.now() - t0 - 150) / 650));
     slot.textContent = String(Math.round((1 - Math.pow(1 - k, 3)) * 100)).padStart(3, '0') + '%';
     requestAnimationFrame(tick);
   })();
@@ -92,8 +92,8 @@
     stage = 'prompt';
     slot.textContent = touch ? 'Tap to continue' : 'Press any key';
     slot.classList.add('prompt');
-    setTimeout(() => { if (stage === 'prompt') go(); }, 3500); /* sans action, on continue seul */
-  }, 2000);
+    setTimeout(() => { if (stage === 'prompt') go(); }, 1200); /* sans action, on continue seul */
+  }, 800);
 
   async function go() {
     stage = 'go';

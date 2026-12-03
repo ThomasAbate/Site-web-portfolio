@@ -8,6 +8,16 @@
   <!-- Titre de l'onglet et description ← MODIFIABLE -->
   <title>About | Thomas Abate</title>
   <meta name="description" content="About Thomas Abate, Game &amp; Level Designer with a technical background. Education, skills, and contact.">
+  <!-- Aperçu des liens partagés (LinkedIn, Discord...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Thomas Abate">
+  <meta property="og:title" content="About | Thomas Abate">
+  <meta property="og:description" content="About Thomas Abate, Game &amp; Level Designer with a technical background. Education, skills, and contact.">
+  <meta property="og:url" content="https://thomasabate.com/about.html">
+  <meta property="og:image" content="https://thomasabate.com/picture/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" type="image/png" href="picture/Logo%20Web.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/aurore.css?v=30">
   <link rel="stylesheet" href="css/analysis.css?v=12">
-  <link rel="stylesheet" href="css/analysis-figs.css?v=16">
+  <link rel="stylesheet" href="css/analysis-figs.css?v=17">
 </head>
 <body class="au in">
   <div class="page-transition" id="pageTransition"></div>
@@ -103,7 +113,7 @@
       <div class="ctg">
         <div class="ct"><span class="lab"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-2px;margin-right:8px"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>Email</span><a class="cv" href="mailto:thomasabatepro@gmail.com">thomasabatepro@gmail.com</a><button type="button" class="ghost" data-copy="thomasabatepro@gmail.com" aria-live="polite">Copy email</button></div>
         <div class="ct"><span class="lab"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-2px;margin-right:8px"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>LinkedIn</span><a class="cv" href="https://www.linkedin.com/in/thomas-abate" target="_blank" rel="noopener">linkedin.com/in/thomas-abate</a></div>
-        <div class="ct"><span class="lab"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-2px;margin-right:8px"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>Location</span><span class="cv">Montpellier, France</span></div>
+        <div class="ct"><span class="lab"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-2px;margin-right:8px"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>Location</span><span class="cv" id="egg">Montpellier, France</span></div>
       </div>
     </section>
   </main>
@@ -156,9 +166,10 @@
 
   <div id="scrollBar" class="scroll-bar"></div>
   <!-- data.js doit être chargé avant app.js, ui.js en dernier avant le script de la page -->
-  <script src="js/data.js?v=23"></script>
+  <script src="js/data.js?v=24"></script>
   <script src="js/app.js?v=20"></script>
   <script src="js/ui.js?v=20"></script>
+  <script src="js/egg.js?v=1"></script>
   <!-- Analyses des jeux favoris : cachées tant que js/analyses.js est vide -->
   <script src="js/analyses.js?v=19"></script>
   <script src="js/analysis-figs.js?v=15"></script>

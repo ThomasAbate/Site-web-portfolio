@@ -174,7 +174,7 @@
 .gf-spc .lab { color: var(--c); } .gf-spc h4 { font-size: 18px; } .gf-spc ul { margin: 4px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.45; color: rgba(var(--tx), .82); } .gf-spc li + li { margin-top: 2px; }
 .gf-spx { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center; } .gf-spx > div:last-child { text-align: right; } .gf-spx b { display: block; font: 400 17px Outfit, sans-serif; }
 .gf-spx i { position: relative; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #7FD3A0, #7E9BFF, #E39AE8, #FF8A9B); } .gf-spx i::after { content: ""; position: absolute; right: -2px; top: 50%; translate: 0 -50%; border: 8px solid transparent; border-left: 12px solid #FF8A9B; border-right: 0; }
-@media (max-width: 760px) { .gf-spc { grid-template-columns: minmax(0, 1fr); } .gf-spc > div { border-top: 0; border-left: 4px solid var(--c); } .gf-spx { grid-template-columns: 1fr 1fr; } .gf-spx i { display: none; } }
+@media (max-width: 760px) { .gf-spc { grid-template-columns: minmax(0, 1fr); } .gf-spc > div { border-top: 0; border-left: 4px solid var(--c); } .gf-spx { grid-template-columns: 1fr 1fr; row-gap: 10px; } .gf-spx i { grid-column: 1 / -1; grid-row: 2; } }
 @media (prefers-reduced-motion: reduce) { .gf-spc > div:hover { transform: none; } }
 
 /* Images des schémas Dofus : une seule, ou une pile ; flèche montante */
