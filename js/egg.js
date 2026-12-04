@@ -18,11 +18,16 @@
     if (sessionStorage.getItem(KEY)) start();
   } catch (e) {}
 
-  /* Activation : 7 clics sur la localisation (page About uniquement) */
-  var el = document.getElementById('egg'), n = 0;
+  /* Activation : 7 clics À LA SUITE sur la localisation (page About uniquement).
+     Plus de 0,7 s entre deux clics = le compteur repart à zéro, pour que des clics
+     éparpillés (ex. sélectionner le texte) ne finissent pas par l'activer. */
+  var el = document.getElementById('egg'), n = 0, lastClick = 0;
   if (el) {
     el.style.cursor = 'default';
     el.addEventListener('click', function () {
+      var now = performance.now();
+      if (now - lastClick > 700) n = 0;
+      lastClick = now;
       if (on || ++n !== 7) return;
       feedback(el);
       try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
